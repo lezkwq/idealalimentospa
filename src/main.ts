@@ -4,17 +4,18 @@ const header = document.querySelector<HTMLElement>('.header')!
 const menu = document.querySelector<HTMLButtonElement>('#menu-button')!
 const nav = document.querySelector<HTMLElement>('#nav')!
 const floating = document.querySelector<HTMLAnchorElement>('.floating')!
+const heroSection = document.querySelector<HTMLElement>('#inicio')
+const viewer = document.querySelector<HTMLDialogElement>('#photo-viewer')
 
-const suppressedBy = ['#inicio', '#linha-torresmo', '#rh', '#contato']
-  .map(selector => document.querySelector<HTMLElement>(selector)!)
+const suppressedBy = document.querySelectorAll<HTMLElement>('#linha-torresmo, #revenda, #rh, #contato')
 
 function updateFloating() {
-  const heroAbove = suppressedBy[0].getBoundingClientRect().bottom <= 0
-  const nearOtherContact = suppressedBy.slice(1).some(block => {
+  const heroAbove = heroSection && heroSection.getBoundingClientRect().bottom <= 0
+  const nearOtherContact = Array.from(suppressedBy).some(block => {
     const rect = block.getBoundingClientRect()
     return rect.top < innerHeight && rect.bottom > 0
   })
-  floating.hidden = !heroAbove || nearOtherContact || header.hasAttribute('data-open')
+  floating.hidden = !heroAbove || nearOtherContact || header.hasAttribute('data-open') || Boolean(viewer?.open)
 }
 
 function setMenu(open: boolean) {
@@ -67,6 +68,55 @@ function scheduleFloating() {
 window.addEventListener('scroll', scheduleFloating, { passive: true })
 window.addEventListener('resize', scheduleFloating)
 header.addEventListener('transitionend', scheduleFloating)
+
+const photoPan = document.querySelector<HTMLElement>('#photo-pan')
+const photoZoom = document.querySelector<HTMLButtonElement>('#photo-zoom')
+
+if (viewer && photoPan && photoZoom && typeof viewer.showModal === 'function') {
+  let trigger: HTMLAnchorElement | undefined
+  let scrollYBefore = 0
+
+  const setZoom = (zoomed: boolean) => {
+    viewer.toggleAttribute('data-zoomed', zoomed)
+    photoZoom.textContent = zoomed ? 'Ver foto inteira' : 'Ampliar'
+    photoPan.scrollTo({ left: 0, top: 0, behavior: 'instant' })
+  }
+
+  document.querySelectorAll<HTMLAnchorElement>('a[data-photo]').forEach(link => {
+    link.setAttribute('role', 'button')
+    link.setAttribute('aria-haspopup', 'dialog')
+    link.setAttribute('aria-controls', viewer.id)
+    link.addEventListener('keydown', event => {
+      if (event.key !== ' ') return
+      event.preventDefault()
+      if (!event.repeat) link.click()
+    })
+    link.addEventListener('click', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || viewer.open) return
+      const original = link.querySelector('img')
+      if (!original) return
+      const enlarged = new Image(original.width, original.height)
+      enlarged.src = link.href
+      enlarged.alt = original.alt
+      trigger = link
+      scrollYBefore = window.scrollY
+      photoPan.replaceChildren(enlarged)
+      viewer.showModal()
+      event.preventDefault()
+      updateFloating()
+    })
+  })
+
+  photoZoom.addEventListener('click', () => setZoom(!viewer.hasAttribute('data-zoomed')))
+  viewer.addEventListener('close', () => {
+    setZoom(false)
+    photoPan.replaceChildren()
+    trigger?.focus({ preventScroll: true })
+    window.scrollTo({ top: scrollYBefore, behavior: 'instant' })
+    trigger = undefined
+    updateFloating()
+  })
+}
 
 if (typeof IntersectionObserver === 'function' && typeof Element.prototype.animate === 'function') {
   const effects = new Set<Animation>()
@@ -176,5 +226,7 @@ track.addEventListener('lostpointercapture', endDrag)
 track.addEventListener('scroll', updateCarousel, { passive: true })
 window.addEventListener('resize', updateCarousel)
 if (typeof ResizeObserver === 'function') new ResizeObserver(updateCarousel).observe(track)
-document.querySelector<HTMLElement>('.carousel__controls')!.hidden = false
+const controls = document.querySelector<HTMLElement>('.carousel__controls')!
+controls.hidden = false
+controls.parentElement?.setAttribute('data-enhanced', '')
 updateCarousel()

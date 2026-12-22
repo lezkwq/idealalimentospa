@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test'
 
-const widths = [320, 390, 768, 1024, 1366, 1920]
+const widths = [320, 360, 390, 430, 768, 1024, 1366, 1440, 1920]
 const message = {
   sales: 'Oi Eder! Vim pelo site da Ideal Alimentos.\n\nQuero conhecer os produtos para o meu negócio. Pode me enviar o catálogo e as condições de compra?',
   launches: 'Oi Eder! Vi os cortes suínos temperados da Torresmo no site da Ideal Alimentos.\n\nQuais cortes estão disponíveis e quais são as condições para revenda?',
+  resale: 'Oi Eder! Vim pelo site da Ideal Alimentos.\n\nTenho interesse em revender os produtos da Ideal. Pode me enviar o catálogo e as condições de compra?',
   hr: 'Oi! Vim pelo site da Ideal Alimentos.\n\nGostaria de encaminhar meu currículo para a equipe de Recursos Humanos. Posso enviar por aqui?',
 }
 
@@ -30,7 +31,8 @@ test('Ícones de marca e imagem social respondem como PNGs decodificáveis', asy
 
 for (const width of widths) {
   test(`${width}px: layout, imagens e trilho`, async ({ page, baseURL }) => {
-    await page.setViewportSize({ width, height: 860 })
+    const height = width === 360 ? 740 : width === 390 ? 844 : 900
+    await page.setViewportSize({ width, height })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     const errors: string[] = []
     const foreign: string[] = []
@@ -48,13 +50,20 @@ for (const width of widths) {
     await expect(page.locator('.families li')).toHaveCount(7)
     await expect(page.locator('.brands img')).toHaveCount(5)
     await expect(page.locator('#launch-track li')).toHaveCount(8)
-    await expect(page.locator('#range')).toHaveText(width < 701 ? '1 de 8' : width <= 920 ? '1 a 3 de 8' : '1 a 4 de 8')
+    await expect(page.locator('#launch-track')).toHaveCSS('scrollbar-width', 'none')
+    const cta = (await page.getByRole('link', { name: 'Falar com o comercial', exact: true }).boundingBox())!
+    expect(cta.y + cta.height).toBeLessThan(height)
+    await expect(page.locator('#range')).toHaveText(width < 701 ? '1 de 8' : width <= 920 ? '1 a 2 de 8' : '1 a 3 de 8')
     await expect(page.locator('#previous')).toBeDisabled()
     await page.locator('#next').click()
-    await expect(page.locator('#range')).toHaveText(width < 701 ? '2 de 8' : width <= 920 ? '2 a 4 de 8' : '2 a 5 de 8')
+    await expect(page.locator('#range')).toHaveText(width < 701 ? '2 de 8' : width <= 920 ? '2 a 3 de 8' : '2 a 4 de 8')
     await page.locator('#launch-track').press('End')
     await expect(page.locator('#next')).toBeDisabled()
-    await expect(page.locator('#range')).toHaveText(width < 701 ? '8 de 8' : width <= 920 ? '6 a 8 de 8' : '5 a 8 de 8')
+    await expect(page.locator('#range')).toHaveText(width < 701 ? '8 de 8' : width <= 920 ? '7 a 8 de 8' : '6 a 8 de 8')
+    const trackBounds = (await page.locator('#launch-track').boundingBox())!
+    const lastBounds = (await page.locator('#launch-track li').last().boundingBox())!
+    expect(lastBounds.x).toBeGreaterThanOrEqual(trackBounds.x - 1)
+    expect(lastBounds.x + lastBounds.width).toBeLessThanOrEqual(trackBounds.x + trackBounds.width + 1)
     const images = await page.locator('img').evaluateAll(async items => {
       return await Promise.all(items.map(async node => {
         const image = node as HTMLImageElement
@@ -73,6 +82,8 @@ for (const width of widths) {
     for (const [url, mime] of localAssets) {
       expect(mime).toBe(url.endsWith('.png') ? 'image/png' : url.endsWith('.jpg') ? 'image/jpeg' : 'font/woff2')
     }
+    const heroAssets = [...localAssets.keys()].filter(url => url.includes('/campanha/hero-'))
+    expect(heroAssets).toEqual([baseURL + (width <= 900 ? '/images/campanha/hero-mobile.jpg' : '/images/campanha/hero-desktop.jpg')])
     expect(localAssets.size).toBeGreaterThanOrEqual(24)
     expect(errors).toEqual([])
     expect(foreign).toEqual([])
@@ -101,6 +112,8 @@ test('Menu, teclado, flutuante e navegação entre rotas', async ({ page }) => {
   await expect(floating).toBeVisible()
   await page.locator('#linha-torresmo').scrollIntoViewIfNeeded()
   await expect(floating).toBeHidden()
+  await page.locator('#revenda').scrollIntoViewIfNeeded()
+  await expect(floating).toBeHidden()
   await page.locator('#rh').scrollIntoViewIfNeeded()
   await expect(floating).toBeHidden()
   await page.getByRole('link', { name: 'Política de Privacidade' }).click()
@@ -125,6 +138,7 @@ test('Links comerciais e de RH abrem a mensagem exata sem envio', async ({ page,
   for (const [label, number, text] of [
     ['Falar com o comercial', '5591981095943', message.sales],
     ['Consultar a linha Torresmo', '5591981095943', message.launches],
+    ['Quero revender', '5591981095943', message.resale],
     ['Enviar currículo pelo WhatsApp', '5591984174349', message.hr],
   ]) {
     const [tab] = await Promise.all([
@@ -160,9 +174,63 @@ test('Conteúdo, navegação e destinos disponíveis com JavaScript desativado',
   await expect(page.getByRole('navigation').getByRole('link')).toHaveCount(6)
   await expect(page.getByRole('link', { name: 'Falar com o comercial', exact: true })).toBeVisible()
   await expect(page.getByText('Pernil suíno temperado', { exact: true })).toBeVisible()
+  const track = page.locator('#launch-track')
+  await expect(track).toHaveCSS('scrollbar-width', 'auto')
+  await track.focus()
+  await track.press('ArrowRight')
+  await expect.poll(() => track.evaluate(node => node.scrollLeft)).toBeGreaterThan(0)
+  await page.getByRole('link', { name: 'Ampliar foto: Churrascaria Tucuruvi' }).click()
+  await expect(page).toHaveURL(/\/images\/historia\/churrascaria\.jpg$/)
+  await page.goBack()
   await page.getByRole('link', { name: 'Política de Privacidade' }).click()
   await expect(page.getByText('Quem responde pelo site')).toBeVisible()
   await context.close()
+})
+
+test('História em tamanho de leitura, visualizador, Escape e restauração da posição', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#historia')
+  const archive = page.getByRole('button', { name: 'Ampliar foto: Churrascaria Tucuruvi' })
+  const team = page.getByRole('button', { name: 'Ampliar foto: Equipe da Ideal Alimentos' })
+  expect((await archive.locator('img').boundingBox())?.width).toBeGreaterThanOrEqual(440)
+  expect((await team.locator('img').boundingBox())?.width).toBeGreaterThanOrEqual(1100)
+  await page.setViewportSize({ width: 390, height: 844 })
+  expect((await archive.locator('img').boundingBox())?.width).toBeGreaterThanOrEqual(340)
+  expect((await team.locator('img').boundingBox())?.width).toBe(390)
+
+  await archive.scrollIntoViewIfNeeded()
+  await archive.focus()
+  const scrollY = await page.evaluate(() => window.scrollY)
+  await archive.press('Space')
+  const dialog = page.getByRole('dialog', { name: 'Foto ampliada' })
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole('button', { name: 'Fechar' })).toBeFocused()
+  await expect(page.locator('.floating')).toBeHidden()
+  await expect(dialog.locator('img')).toHaveAttribute('alt', 'Pessoas reunidas à mesa na Churrascaria Tucuruvi')
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await expect(archive).toBeFocused()
+  expect(await page.evaluate(() => window.scrollY)).toBe(scrollY)
+
+  await team.evaluate(element => {
+    window.scrollBy({ top: element.getBoundingClientRect().top - 550, behavior: 'instant' })
+  })
+  await expect(page.locator('.floating')).toBeVisible()
+  await team.click()
+  await expect(page.locator('.floating')).toBeHidden()
+  await expect(dialog.getByRole('img', { name: 'Equipe da Ideal Alimentos reunida em Ananindeua' })).toBeVisible()
+  const pan = dialog.locator('#photo-pan')
+  await expect.poll(() => pan.evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0)
+  await dialog.getByRole('button', { name: 'Ampliar', exact: true }).click()
+  await expect.poll(() => pan.evaluate(el => el.scrollWidth - el.clientWidth)).toBeGreaterThan(300)
+  await pan.evaluate(el => { el.scrollLeft = 260 })
+  expect(await pan.evaluate(el => el.scrollLeft)).toBeGreaterThan(0)
+  await dialog.getByRole('button', { name: 'Ver foto inteira' }).click()
+  await expect.poll(() => pan.evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0)
+  await dialog.getByRole('button', { name: 'Fechar' }).click()
+  await expect(team).toBeFocused()
+  await expect(page.locator('.floating')).toBeVisible()
 })
 
 test('Revelação única e reflow na largura efetiva de zoom de 200%', async ({ page }) => {
@@ -202,10 +270,10 @@ test('Arraste com mouse, gesto de toque e ajuste do contador após redimensionam
   await page.mouse.down()
   await page.mouse.move(bounds.x + 375, bounds.y + 130, { steps: 12 })
   await page.mouse.up()
-  await expect(page.locator('#range')).toHaveText('2 a 5 de 8')
+  await expect(page.locator('#range')).toHaveText('2 a 4 de 8')
   await page.setViewportSize({ width: 768, height: 900 })
   await track.press('Home')
-  await expect(page.locator('#range')).toHaveText('1 a 3 de 8')
+  await expect(page.locator('#range')).toHaveText('1 a 2 de 8')
   await context.close()
 
   const mobile = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 }, reducedMotion: 'reduce' })
@@ -224,5 +292,10 @@ test('Arraste com mouse, gesto de toque e ajuste do contador após redimensionam
   await expect(touch.locator('#previous')).toBeEnabled()
   await touch.getByRole('button', { name: 'Próximo' }).tap()
   await expect(touch.locator('#range')).not.toHaveText('1 de 8')
+  await touch.getByRole('button', { name: 'Ampliar foto: Equipe da Ideal Alimentos' }).tap()
+  const touchViewer = touch.getByRole('dialog', { name: 'Foto ampliada' })
+  await expect(touchViewer).toBeVisible()
+  await touchViewer.getByRole('button', { name: 'Fechar' }).tap()
+  await expect(touchViewer).toBeHidden()
   await mobile.close()
 })

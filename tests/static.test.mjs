@@ -16,7 +16,7 @@ test('As duas rotas incluem conteúdo estático e metadados', () => {
     assert.match(html, /og:image" content="[^"]*\/images\/site\/compartilhamento.png"/)
     assert.doesNotMatch(html, /data:image\/|src="https?:\/\//)
   }
-  assert.match(home, /Da nossa fábrica para as prateleiras do Pará/)
+  assert.match(home, /Da nossa fábrica para as prateleiras <span>do Pará<\/span>/)
   assert.match(home, /href="\/privacidade\/">Política de Privacidade/)
   assert.match(privacy, /href="\/">Voltar ao site/)
   assert.match(privacy, /href="mailto:ideal_alimentos@yahoo.com.br"/)
@@ -26,7 +26,7 @@ test('As duas rotas incluem conteúdo estático e metadados', () => {
 
 test('As fotos selecionadas são JPEGs físicos, distintos e referenciados', async () => {
   const hashes = new Set()
-  for (const [folder, count] of [['historia', 2], ['tradicionais', 7], ['torresmo', 8]]) {
+  for (const [folder, count] of [['historia', 2], ['preparos', 7], ['torresmo', 8], ['campanha', 3]]) {
     const dir = new URL(`images/${folder}/`, dist)
     const names = await readdir(dir)
     assert.equal(names.length, count)
@@ -38,7 +38,7 @@ test('As fotos selecionadas são JPEGs físicos, distintos e referenciados', asy
       assert.ok(home.includes(`/images/${folder}/${name}`))
     }
   }
-  assert.equal(hashes.size, 17)
+  assert.equal(hashes.size, 20)
   for (const [folder, count] of [['marcas', 5], ['site', 7]]) {
     const dir = new URL(`images/${folder}/`, dist)
     const names = await readdir(dir)

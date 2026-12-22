@@ -46,6 +46,7 @@ function whatsapp(number: string, message: string) {
 export const whatsappLinks = {
   sales: whatsapp(eder.number, 'Oi Eder! Vim pelo site da Ideal Alimentos.\n\nQuero conhecer os produtos para o meu negócio. Pode me enviar o catálogo e as condições de compra?'),
   launches: whatsapp(eder.number, 'Oi Eder! Vi os cortes suínos temperados da Torresmo no site da Ideal Alimentos.\n\nQuais cortes estão disponíveis e quais são as condições para revenda?'),
+  resale: whatsapp(eder.number, 'Oi Eder! Vim pelo site da Ideal Alimentos.\n\nTenho interesse em revender os produtos da Ideal. Pode me enviar o catálogo e as condições de compra?'),
   hr: whatsapp(hr.number, 'Oi! Vim pelo site da Ideal Alimentos.\n\nGostaria de encaminhar meu currículo para a equipe de Recursos Humanos. Posso enviar por aqui?'),
 } as const
 
@@ -73,13 +74,13 @@ export const brands = [
 ] as const
 
 export const families = [
-  { file: 'calabresa', alt: 'Linguiça calabresa Ideal', name: 'Linguiças', description: 'Calabresa, fininha, palito e feijoadinha.' },
-  { file: 'chourico', alt: 'Chouriço D’Paraná', name: 'Chouriços defumados', description: 'Chouriço D’Paraná, Chouriço Bovino Pará e Chouriço Torresmo.' },
-  { file: 'paio', alt: 'Paio seco', name: 'Paios', description: 'Paio seco e paio em banha.' },
-  { file: 'kit-feijoada', alt: 'Kit feijoada', name: 'Salgados suínos', description: 'Kit feijoada, costelinha e pernil salgado.' },
-  { file: 'farofa', alt: 'Farofa Tucuruvi tradicional', name: 'Farofas prontas', description: 'Farofa Tucuruvi tradicional e de bacon.' },
-  { file: 'manicoba', alt: 'Maniçoba Paraense', name: 'Pratos prontos', description: 'Maniçoba Paraense, Maniçoba Tucuruvi e feijoada.' },
-  { file: 'bacon', alt: 'Bacon em cubos', name: 'Bacons', description: 'Bacon em manta, em tablete e em cubos.' },
+  { file: 'calabresa', alt: 'Linguiças douradas na grelha, com uma unidade cortada', name: 'Linguiças', description: 'Calabresa, fininha, palito e feijoadinha.' },
+  { file: 'chourico', alt: 'Chouriço defumado escuro em rodelas grossas sobre uma tábua', name: 'Chouriços defumados', description: 'Chouriço D’Paraná, Chouriço Bovino Pará e Chouriço Torresmo.' },
+  { file: 'paio', alt: 'Um paio inteiro e rodelas de paio, com uma panela de feijão ao fundo', name: 'Paios', description: 'Paio seco e paio em banha.' },
+  { file: 'kit-feijoada', alt: 'Cortes suínos salgados e feijão preto seco em recipientes separados', name: 'Salgados suínos', description: 'Kit feijoada, costelinha e pernil salgado.' },
+  { file: 'farofa', alt: 'Farofa de mandioca dourada em uma tigela', name: 'Farofas prontas', description: 'Farofa Tucuruvi tradicional e de bacon.' },
+  { file: 'manicoba', alt: 'Maniçoba paraense escura com pedaços de carne e arroz branco ao lado', name: 'Pratos prontos', description: 'Maniçoba Paraense, Maniçoba Tucuruvi e feijoada.' },
+  { file: 'bacon', alt: 'Peça e fatias de bacon defumado sobre uma tábua', name: 'Bacons', description: 'Bacon em manta, em tablete e em cubos.' },
 ] as const
 
 export const launches = [
