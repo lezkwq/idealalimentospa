@@ -1,0 +1,121 @@
+export const company = {
+  name: 'Ideal Alimentos',
+  legalName: 'IDEAL INDÚSTRIA E COMÉRCIO DE ALIMENTOS LTDA – ME',
+  cnpj: '07.548.733/0002-95',
+  street: 'Rodovia BR-316, km 03, Rua dos Americanos, nº 01',
+  district: 'Guanabara',
+  city: 'Ananindeua',
+  region: 'PA',
+} as const
+
+type Contact = { label: string; href: string }
+
+function phone(label: string, number: string) {
+  return { label, href: `tel:+${number}`, number }
+}
+
+function mail(label: string): Contact {
+  return { label, href: `mailto:${label}` }
+}
+
+const eder = phone('(91) 98109-5943', '5591981095943')
+const logistics = phone('(91) 98417-4348', '5591984174348')
+const general = mail('ideal_alimentos@yahoo.com.br')
+export const hr = phone('(91) 98417-4349', '5591984174349')
+
+export const departments = [
+  {
+    title: 'Comercial',
+    contacts: [
+      eder, logistics, phone('(91) 98402-9921', '5591984029921'),
+      mail('idealalimentos.comercial@gmail.com'),
+    ],
+  },
+  {
+    title: 'Logística e faturamento',
+    contacts: [logistics, mail('ideal.alimentos07548733@gmail.com')],
+  },
+  { title: 'Financeiro', contacts: [phone('(91) 98764-5399', '5591987645399')] },
+  { title: 'Assuntos gerais', contacts: [general] },
+] as const
+
+function whatsapp(number: string, message: string) {
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`
+}
+
+export const whatsappLinks = {
+  sales: whatsapp(eder.number, 'Oi Eder! Vim pelo site da Ideal Alimentos.\n\nQuero conhecer os produtos para o meu negócio. Pode me enviar o catálogo e as condições de compra?'),
+  launches: whatsapp(eder.number, 'Oi Eder! Vi os cortes suínos temperados da Torresmo no site da Ideal Alimentos.\n\nQuais cortes estão disponíveis e quais são as condições para revenda?'),
+  hr: whatsapp(hr.number, 'Oi! Vim pelo site da Ideal Alimentos.\n\nGostaria de encaminhar meu currículo para a equipe de Recursos Humanos. Posso enviar por aqui?'),
+} as const
+
+export const socials = [
+  { label: 'Instagram @ideal.alimentospa', href: 'https://www.instagram.com/ideal.alimentospa/', icon: 'instagram' },
+  { label: 'Facebook Ideal Alimentos', href: 'https://www.facebook.com/share/1ADyFwo2mm/', icon: 'facebook' },
+] as const
+
+export const nav = [
+  ['Produtos', 'produtos'], ['Lançamentos', 'lancamentos'], ['Nossas marcas', 'marcas'],
+  ['Nossa história', 'historia'], ['Trabalhe conosco', 'rh'], ['Contato', 'contato'],
+] as const
+
+export const photo = {
+  team: { src: '/images/historia/equipe.jpg', alt: 'Equipe da Ideal Alimentos reunida em Ananindeua', width: 1158, height: 429 },
+  archive: { src: '/images/historia/churrascaria.jpg', alt: 'Pessoas reunidas à mesa na Churrascaria Tucuruvi', width: 514, height: 390 },
+}
+
+export const brands = [
+  { src: '/images/marcas/ideal.png', alt: company.name, width: 420, height: 420 },
+  { src: '/images/marcas/torresmo.png', alt: 'Torresmo', width: 380, height: 124 },
+  { src: '/images/marcas/tucuruvi.png', alt: 'Tucuruvi', width: 295, height: 240 },
+  { src: '/images/marcas/chourico-para.png', alt: 'Chouriço Pará', width: 295, height: 240 },
+  { src: '/images/marcas/chourico-dparana.png', alt: 'Chouriço D’Paraná', width: 380, height: 174 },
+] as const
+
+export const families = [
+  { file: 'calabresa', alt: 'Linguiça calabresa Ideal', name: 'Linguiças', description: 'Calabresa, fininha, palito e feijoadinha.' },
+  { file: 'chourico', alt: 'Chouriço D’Paraná', name: 'Chouriços defumados', description: 'Chouriço D’Paraná, Chouriço Bovino Pará e Chouriço Torresmo.' },
+  { file: 'paio', alt: 'Paio seco', name: 'Paios', description: 'Paio seco e paio em banha.' },
+  { file: 'kit-feijoada', alt: 'Kit feijoada', name: 'Salgados suínos', description: 'Kit feijoada, costelinha e pernil salgado.' },
+  { file: 'farofa', alt: 'Farofa Tucuruvi tradicional', name: 'Farofas prontas', description: 'Farofa Tucuruvi tradicional e de bacon.' },
+  { file: 'manicoba', alt: 'Maniçoba Paraense', name: 'Pratos prontos', description: 'Maniçoba Paraense, Maniçoba Tucuruvi e feijoada.' },
+  { file: 'bacon', alt: 'Bacon em cubos', name: 'Bacons', description: 'Bacon em manta, em tablete e em cubos.' },
+] as const
+
+export const launches = [
+  { file: 'picanha', name: 'Picanha suína temperada' },
+  { file: 'costelinha', name: 'Costelinha suína temperada pururuca' },
+  { file: 'sobrepaleta', name: 'Sobrepaleta suína temperada' },
+  { file: 'medalhao', name: 'Medalhão de copa lombo temperado' },
+  { file: 'lombo', name: 'Lombo suíno temperado' },
+  { file: 'panceta', name: 'Panceta suína temperada' },
+  { file: 'filezinho', name: 'Filezinho suíno temperado' },
+  { file: 'pernil', name: 'Pernil suíno temperado' },
+] as const
+
+export const privacy = [
+  {
+    title: 'Quem responde pelo site',
+    paragraphs: ['A Ideal Indústria e Comércio de Alimentos Ltda, CNPJ 07.548.733/0002-95, é responsável por este site e pelo atendimento das solicitações que recebe pelos canais indicados aqui.'],
+  },
+  {
+    title: 'Navegação',
+    paragraphs: ['Você pode consultar os produtos sem criar uma conta. A infraestrutura de hospedagem pode processar dados técnicos, como endereço IP, horário de acesso e páginas solicitadas, para entregar o conteúdo e manter o serviço em funcionamento. Este site não tem formulário de cadastro nem recebe currículos diretamente.'],
+  },
+  {
+    title: 'Contato e serviços externos',
+    paragraphs: [
+      'Ao abrir um link do WhatsApp, o serviço pode receber o número de destino e o texto sugerido. Você pode editar a mensagem e decidir se quer enviar. O mesmo vale para a decisão de ligar ou enviar um email pelo seu aplicativo.',
+      'Usamos as informações que você nos envia para atender ao seu pedido, dar continuidade à conversa comercial ou encaminhar seu currículo ao RH, conforme o canal escolhido. Envie apenas o necessário para o atendimento.',
+      'WhatsApp, Instagram e Facebook têm políticas próprias. Ao acessar esses serviços, você passa a navegar no ambiente de cada plataforma. Serviços de hospedagem e comunicação podem processar dados necessários ao seu funcionamento.',
+    ],
+  },
+  {
+    title: 'Cookies e conservação',
+    paragraphs: ['O site foi desenvolvido sem ferramentas de publicidade ou análise de audiência. Os prazos de conservação podem variar conforme a finalidade do contato, as obrigações aplicáveis e o serviço utilizado. Para saber sobre um registro específico, entre em contato conosco.'],
+  },
+  {
+    title: 'Seus dados',
+    paragraphs: [`Para saber se tratamos seus dados, solicitar acesso, correção ou exclusão quando aplicável, escreva para <a href="${general.href}">${general.label}</a>. Informe o canal pelo qual falou conosco e o que deseja solicitar.`],
+  },
+] as const
