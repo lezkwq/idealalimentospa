@@ -137,12 +137,12 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible { outline: 2
 .history__archive img { width: 100%; border: 3px solid #e8decc; }
 .history__story { grid-area: story; line-height: 1.65; }
 .history__story p + p { margin-top: 13px; }
-.history__present { display: grid; grid-template-columns: minmax(0,1fr); isolation: isolate; text-align: center; }
-.history__present > img { grid-area: 1 / 1; width: 100%; height: auto; }
-.history__present::before { content: ''; grid-area: 1 / 1; z-index: 1; background: linear-gradient(180deg, #00000059 0%, #00000059 42%, #000000b8 100%); pointer-events: none; }
-.history__caption { display: contents; }
-.history__caption h3 { grid-area: 1 / 1; z-index: 2; align-self: end; padding: 12px 22px; color: #fff; font-size: clamp(26px,7vw,30px); }
-.history__caption p { grid-area: 2 / 1; max-width: 650px; margin-inline: auto; padding: 17px 22px 24px; color: var(--ink); font-size: 16px; line-height: 1.5; }
+.history__present { position: relative; display: grid; grid-template-columns: minmax(0,1fr); min-height: clamp(300px,48svh,460px); isolation: isolate; text-align: center; }
+.history__present > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.history__present::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, #00000059 0%, #0000008f 35%, #0000008f 70%, #00000066 100%); pointer-events: none; }
+.history__caption { position: relative; z-index: 2; align-self: center; width: min(650px,calc(100% - 44px)); margin-inline: auto; padding-block: 36px; }
+.history__caption h3 { color: #fff; font-size: clamp(26px,7vw,30px); }
+.history__caption p { margin-top: 14px; color: #fff; font-size: 16px; line-height: 1.5; }
 .history__description-full { display: none; }
 
 /* Recruitment follows the team photograph as a centered invitation. */
@@ -227,9 +227,8 @@ footer :focus-visible { outline-color: var(--yellow); }
   .brands img { max-width: min(200px,100%); max-height: 105px; }
   .history__origin { padding-block: 52px; }
   .history__year { font-size: 60px; }
-  .history__caption { display: block; grid-area: 1 / 1; z-index: 2; align-self: end; width: min(650px,calc(100% - 48px)); margin-inline: auto; padding-block: 26px; }
-  .history__caption h3 { padding: 0; font-size: clamp(36px,3vw,44px); }
-  .history__caption p { padding: 0; margin-top: 14px; color: #fff; font-size: 18px; line-height: 1.55; }
+  .history__caption h3 { font-size: clamp(36px,3vw,44px); }
+  .history__caption p { font-size: 18px; line-height: 1.55; }
   .recruiting { padding-block: 75px; }
   .resale { min-height: clamp(380px,30vw,460px); padding-block: 48px; }
   .resale h2 { font-size: clamp(40px,3.3vw,48px); }
@@ -259,6 +258,7 @@ footer :focus-visible { outline-color: var(--yellow); }
   .history__heading { align-self: end; }
   .history__story { align-self: start; max-width: 48ch; }
   .history__heading h2 { font-size: clamp(29px,3vw,38px); }
+  .history__present { min-height: 0; aspect-ratio: 1158 / 429; }
   .history__description-full { display: inline; }
   .history__description-short { display: none; }
   .footer__inner { padding-block: 52px 24px; }

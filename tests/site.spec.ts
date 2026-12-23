@@ -119,20 +119,22 @@ for (const [width, height] of screens) {
     expect(layout.team.x).toBe(0)
     expect(layout.team.width).toBe(width)
     expect(layout.image.width).toBe(width)
-    expect(layout.image.height).toBeCloseTo(width * 429 / 1158, 1)
+    expect(layout.team.height).toBeCloseTo(layout.image.height, 1)
+    if (width <= 900) {
+      expect(layout.image.height).toBeGreaterThanOrEqual(height * .44)
+      expect(layout.image.height).toBeLessThanOrEqual(Math.max(300, height * .56))
+    } else {
+      expect(layout.image.height).toBeCloseTo(width * 429 / 1158, 1)
+    }
     expect(layout.heading.y).toBeGreaterThan(layout.image.y)
     expect(layout.heading.bottom).toBeLessThanOrEqual(layout.image.bottom + 1)
     expect(layout.background).toBe('rgba(0, 0, 0, 0)')
     expect(layout.opacity).toEqual(['1', '1', '1'])
     expect(layout.colors[0]).toBe('rgb(255, 255, 255)')
-    if (width <= 700) {
-      expect(layout.description.y).toBeGreaterThanOrEqual(layout.image.bottom - 1)
-      expect(layout.colors[1]).toBe('rgb(48, 37, 39)')
-    } else {
-      expect(layout.description.y).toBeGreaterThan(layout.heading.y)
-      expect(layout.description.bottom).toBeLessThanOrEqual(layout.image.bottom + 1)
-      expect(layout.colors[1]).toBe('rgb(255, 255, 255)')
-    }
+    expect(layout.description.y).toBeGreaterThan(layout.heading.y)
+    expect(layout.description.bottom).toBeLessThanOrEqual(layout.image.bottom + 1)
+    expect(layout.colors[1]).toBe('rgb(255, 255, 255)')
+    expect((layout.heading.y + layout.description.bottom) / 2).toBeCloseTo(layout.image.y + layout.image.height / 2, 0)
     expect(layout.team.bottom).toBeLessThanOrEqual(layout.rh.y + 1)
     expect(layout.rh.bottom).toBeLessThanOrEqual(layout.resale.y + 1)
     expect(layout.resale.bottom).toBeLessThanOrEqual(layout.footer.y + 1)
