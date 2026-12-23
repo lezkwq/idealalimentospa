@@ -86,15 +86,15 @@ export const brands = [
 ] as const
 
 export const families = [
-  { file: 'calabresa', alt: 'Embalagem de linguiça calabresa Ideal', width: 132, height: 158, name: 'Linguiças', description: 'Calabresa, fininha, palito, feijoadinha, dois gomos, bovina e de churrasco.' },
-  { file: 'chourico', alt: 'Embalagem e chouriço D’Paraná defumado', width: 197, height: 176, name: 'Chouriços', description: 'Chouriço D’Paraná, Chouriço Bovino Pará e Chouriço Torresmo.' },
-  { file: 'farofa', alt: 'Embalagem de farofa tradicional Tucuruvi', width: 145, height: 219, name: 'Farofas', description: 'Farofa Tucuruvi tradicional e de bacon, para acompanhar e para revender.' },
-  { file: 'manicoba', alt: 'Pote de Maniçoba Paraense', width: 265, height: 176, name: 'Pratos prontos', description: 'Maniçoba paraense, maniçoba Tucuruvi e feijoada, do jeito que o paraense conhece.' },
-  { file: 'kit-feijoada', alt: 'Kit feijoada Torresmo', width: 234, height: 215, name: 'Salgados suínos', description: 'Kit feijoada, kit salgado, costelinha, pernil salgado, orelha e pé suínos.' },
-  { file: 'bacon', alt: 'Embalagens de bacon em cubos', width: 196, height: 218, name: 'Bacons', description: 'Bacon em manta, em tablete e em cubos.' },
-  { file: 'paio', alt: 'Embalagem e paios secos', width: 228, height: 220, name: 'Paios', description: 'Paio seco e paio em banha.' },
-  { file: 'torresmos', alt: 'Potes de torresmo tradicional e apimentado Ideal', width: 1086, height: 1448, name: 'Torresmos', description: 'Torresmo tradicional, apimentado e pururuca, prontos para o consumo.' },
-  { file: 'picanha', src: '/images/torresmo/picanha.jpg', alt: 'Picanha suína temperada Torresmo', width: 900, height: 1200, name: 'Cortes suínos temperados', description: 'Picanha, costelinha, lombo, panceta e outros cortes já temperados.' },
+  { file: 'calabresa', alt: 'Embalagem de linguiça calabresa Ideal', width: 1672, height: 941, name: 'Linguiças', description: 'Calabresa, fininha, palito, feijoadinha, dois gomos, bovina e de churrasco.' },
+  { file: 'chourico', alt: 'Embalagem e chouriço D’Paraná defumado', width: 1672, height: 941, name: 'Chouriços', description: 'Chouriço D’Paraná, Chouriço Bovino Pará e Chouriço Torresmo.' },
+  { file: 'farofa', alt: 'Embalagem de farofa tradicional Tucuruvi', width: 1672, height: 941, name: 'Farofas', description: 'Farofa Tucuruvi tradicional e de bacon, para acompanhar e para revender.' },
+  { file: 'manicoba', alt: 'Pote de Maniçoba Paraense', width: 1672, height: 941, name: 'Pratos prontos', description: 'Maniçoba paraense, maniçoba Tucuruvi e feijoada, do jeito que o paraense conhece.' },
+  { file: 'kit-feijoada', alt: 'Kit feijoada Torresmo', width: 1672, height: 941, name: 'Salgados suínos', description: 'Kit feijoada, kit salgado, costelinha, pernil salgado, orelha e pé suínos.' },
+  { file: 'bacon', alt: 'Embalagens de bacon em cubos', width: 1672, height: 941, name: 'Bacons', description: 'Bacon em manta, em tablete e em cubos.' },
+  { file: 'paio', alt: 'Embalagem e paios secos', width: 1672, height: 941, name: 'Paios', description: 'Paio seco e paio em banha.' },
+  { file: 'torresmos', alt: 'Pote de torresmo tradicional Ideal', width: 1672, height: 941, name: 'Torresmos', description: 'Torresmo tradicional, apimentado e pururuca, prontos para o consumo.' },
+  { file: 'picanha', src: '/images/torresmo/picanha.jpg', alt: 'Costelinha suína temperada Torresmo', width: 1672, height: 941, name: 'Cortes suínos temperados', description: 'Picanha, costelinha, lombo, panceta e outros cortes já temperados.' },
 ] as const
 
 export const highlights = [
