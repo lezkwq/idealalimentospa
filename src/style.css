@@ -290,6 +290,7 @@ footer :focus-visible { outline-color: var(--yellow); }
   .hero__media img { object-position: 82% center; }
   .hero::before { background: linear-gradient(180deg, #1d050b66 0%, #1d050b4d 55%, #1d050b80 100%); }
   .hero__copy { width: 46%; max-width: 560px; }
+  .hero .button { margin-top: 18px; }
   .hero h1 { font-size: clamp(48px, 4.4vw, 64px); max-width: 17ch; }
   .hero__alt-desktop { display: inline; }
   .hero__alt-mobile { display: none; }
