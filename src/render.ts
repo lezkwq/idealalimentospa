@@ -1,4 +1,4 @@
-import { brands, company, departments, families, familyLink, hr, launches, nav, photo, privacy, proof, socials, whatsappLinks } from './content'
+import { brands, company, departments, families, familyLink, highlights, hr, launches, nav, photo, privacy, proof, socials, whatsappLinks } from './content'
 
 const external = 'target="_blank" rel="noopener noreferrer"'
 type ImageAsset = { src: string; alt: string; width: number; height: number }
@@ -53,8 +53,8 @@ function hero() {
     <div class="wrap hero__inner">
       <div class="hero__copy">
         <p class="eyebrow eyebrow--light">Indústria de alimentos em Ananindeua</p>
-        <h1 id="hero-title">Da nossa fábrica para as prateleiras do Pará</h1>
-        <p>Desde 1992, produzimos em Ananindeua alimentos para supermercados, mercadinhos, distribuidores, açougues e restaurantes do Pará.</p>
+        <h1 id="hero-title">Da nossa fábrica para as prateleiras do Pará e do Amapá</h1>
+        <p>Desde 1992, produzimos em Ananindeua alimentos para supermercados, mercadinhos, distribuidores, açougues e restaurantes do Pará e do Amapá.</p>
         ${button(whatsappLinks.sales, 'Falar com o comercial', true)}
       </div>
     </div>
@@ -69,19 +69,43 @@ function proofBand() {
   </section>`
 }
 
+function highlightBand() {
+  return `<section class="highlights" id="destaques" aria-labelledby="highlights-title">
+    <div class="wrap">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Produtos principais</p>
+        <h2 id="highlights-title"><span>Maniçoba e feijoada</span><span>prontas para revender</span></h2>
+        <p>Os dois pratos que o cliente procura pelo nome, prontos para a prateleira do teu mercado e para a cozinha do teu restaurante.</p>
+      </div>
+      <ul class="highlights__grid">
+        ${highlights.map(item => `<li data-reveal>
+          <a class="highlights__card" href="${familyLink(item.name)}" ${external} aria-label="Consultar ${item.name} pelo WhatsApp">
+            ${img(item)}
+            <span class="highlights__caption">
+              <strong>${item.name}</strong>
+              <span>${item.description}</span>
+              <span class="highlights__call">Consultar produto</span>
+            </span>
+          </a>
+        </li>`).join('')}
+      </ul>
+    </div>
+  </section>`
+}
+
 function productLines() {
   return `<section class="products" id="produtos" aria-labelledby="products-title">
     <div class="wrap">
       <div class="section-heading" data-reveal>
         <p class="eyebrow">Portfólio Ideal</p>
         <h2 id="products-title"><span>Nossas linhas</span><span>de produtos</span></h2>
-        <p>Linguiças, defumados, salgados, farofas e pratos prontos feitos no Pará, para a prateleira do teu mercado e para a cozinha do teu restaurante.</p>
+        <p>Nove linhas feitas no Pará, para a prateleira do teu mercado e para a cozinha do teu restaurante.</p>
       </div>
       <ul class="families">
         ${families.map(line => `<li data-reveal>
           <a class="families__card" href="${familyLink(line.name)}" ${external} aria-label="Consultar linha de ${line.name} pelo WhatsApp">
             <span class="families__media">
-              ${img({ src: `/images/tradicionais/${line.file}.jpg`, alt: line.alt, width: line.width, height: line.height })}
+              ${img({ src: 'src' in line ? line.src : `/images/tradicionais/${line.file}.jpg`, alt: line.alt, width: line.width, height: line.height })}
             </span>
             <h3>${line.name}</h3>
             <p>${line.description}</p>
@@ -151,7 +175,7 @@ function history() {
       ${img(photo.team)}
       <figcaption class="history__caption">
         <h3 id="team-title">Nossa equipe hoje</h3>
-        <p><span class="history__description-full">Hoje a Ideal tem um portfólio amplo, com cinco marcas e sete linhas de produtos. Nossa equipe cuida da qualidade de cada item que sai da fábrica.</span><span class="history__description-short">Cinco marcas, sete linhas e uma equipe cuidando da qualidade de cada item que sai da fábrica.</span></p>
+        <p><span class="history__description-full">Hoje a Ideal tem um portfólio amplo, com cinco marcas e nove linhas de produtos. Nossa equipe cuida da qualidade de cada item que sai da fábrica.</span><span class="history__description-short">Cinco marcas, nove linhas e uma equipe cuidando da qualidade de cada item que sai da fábrica.</span></p>
       </figcaption>
     </figure>
   </section>`
@@ -163,7 +187,7 @@ function resale() {
       <div class="resale__copy" data-reveal>
         <p class="eyebrow eyebrow--light">Comercial Ideal</p>
         <h2 id="resale-title"><span>Quer revender os</span><span>produtos da Ideal?</span></h2>
-        <p>Pede o catálogo completo e as condições de compra pelo WhatsApp. A equipe comercial responde direto, sem cadastro e sem espera de formulário.</p>
+        <p>Atendemos o Pará e o Amapá, no Amapá por distribuidora. Pede o catálogo completo e as condições de compra pelo WhatsApp. A equipe comercial responde direto, sem cadastro e sem espera de formulário.</p>
         ${button(whatsappLinks.resale, 'Quero revender', true)}
       </div>
       <picture class="resale__media">
@@ -227,7 +251,7 @@ function footer() {
 
 export function renderHome() {
   return `${header()}<main id="conteudo" tabindex="-1">
-    ${hero()}${proofBand()}${productLines()}${newProducts()}${brandList()}${history()}${resale()}${recruiting()}
+    ${hero()}${proofBand()}${highlightBand()}${productLines()}${newProducts()}${brandList()}${history()}${resale()}${recruiting()}
   </main>${footer()}
   <a class="floating" href="${whatsappLinks.sales}" ${external} aria-label="Falar com o comercial pelo WhatsApp" hidden>
     ${img({ src: '/images/site/whatsapp.png', width: 128, height: 128, alt: '' })}

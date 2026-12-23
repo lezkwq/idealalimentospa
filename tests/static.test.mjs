@@ -16,7 +16,7 @@ test('As duas rotas incluem conteúdo estático e metadados', () => {
     assert.match(html, /og:image" content="[^"]*\/images\/site\/compartilhamento.png"/)
     assert.doesNotMatch(html, /data:image\/|src="https?:\/\//)
   }
-  assert.match(home, /Da nossa fábrica para as prateleiras do Pará/)
+  assert.match(home, /Da nossa fábrica para as prateleiras do Pará e do Amapá/)
   assert.match(home, /href="\/privacidade\/">Política de Privacidade/)
   assert.match(privacy, /href="\/">Voltar ao site/)
   assert.match(privacy, /href="mailto:ideal_alimentos@yahoo.com.br"/)
@@ -26,7 +26,7 @@ test('As duas rotas incluem conteúdo estático e metadados', () => {
 
 test('As fotos selecionadas são JPEGs físicos, distintos e referenciados', async () => {
   const hashes = new Set()
-  for (const [folder, count] of [['historia', 2], ['tradicionais', 7], ['torresmo', 8], ['campanha', 4]]) {
+  for (const [folder, count] of [['historia', 2], ['tradicionais', 8], ['torresmo', 8], ['campanha', 4], ['destaque', 2]]) {
     const dir = new URL(`images/${folder}/`, dist)
     const names = await readdir(dir)
     assert.equal(names.length, count)
@@ -38,7 +38,7 @@ test('As fotos selecionadas são JPEGs físicos, distintos e referenciados', asy
       assert.ok(home.includes(`/images/${folder}/${name}`))
     }
   }
-  assert.equal(hashes.size, 21)
+  assert.equal(hashes.size, 24)
   for (const [folder, count] of [['marcas', 5], ['site', 7]]) {
     const dir = new URL(`images/${folder}/`, dist)
     const names = await readdir(dir)
@@ -55,7 +55,7 @@ test('A estrutura corresponde à galeria e às fotografias reais aprovadas', asy
   assert.doesNotMatch(home, /Sugestões de preparo|Ampliar foto|id="previous"|id="next"|id="range"|<dialog|\/preparos\/|revenda\.jpg/)
   assert.doesNotMatch(home, /Contato por setor|A linha Torresmo tem oito opções/)
   assert.match(home, /Quer revender os<\/span><span>produtos da Ideal\?/)
-  assert.match(home, /Desde 1992, produzimos em Ananindeua alimentos para supermercados, mercadinhos, distribuidores, açougues e restaurantes do Pará\./)
+  assert.match(home, /Desde 1992, produzimos em Ananindeua alimentos para supermercados, mercadinhos, distribuidores, açougues e restaurantes do Pará e do Amapá\./)
   await assert.rejects(readdir(new URL('images/preparos/', dist)), { code: 'ENOENT' })
   await assert.rejects(readFile(new URL('images/campanha/revenda.jpg', dist)), { code: 'ENOENT' })
   const script = await readFile(new URL('../src/main.ts', import.meta.url), 'utf8')
