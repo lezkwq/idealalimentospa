@@ -54,7 +54,7 @@ function hero() {
       <div class="hero__copy">
         <p class="eyebrow eyebrow--light">Indústria de alimentos em Ananindeua</p>
         <h1 id="hero-title">Da nossa fábrica para as prateleiras do Pará</h1>
-        <p>Desde 1992, produzimos alimentos em Ananindeua para supermercados, distribuidores e restaurantes.</p>
+        <p>Desde 1992, produzimos em Ananindeua alimentos para supermercados, mercadinhos, distribuidores, açougues e restaurantes do Pará.</p>
         ${button(whatsappLinks.sales, 'Falar com o comercial', true)}
       </div>
     </div>
@@ -75,7 +75,7 @@ function productLines() {
       <div class="section-heading" data-reveal>
         <p class="eyebrow">Portfólio Ideal</p>
         <h2 id="products-title"><span>Nossas linhas</span><span>de produtos</span></h2>
-        <p>Conheça alguns dos produtos que fabricamos em Ananindeua.</p>
+        <p>Linguiças, defumados, salgados, farofas e pratos prontos feitos no Pará, para a prateleira do teu mercado e para a cozinha do teu restaurante.</p>
       </div>
       <ul class="families">
         ${families.map(line => `<li data-reveal>
@@ -100,6 +100,7 @@ function newProducts() {
         ${img(brands[1])}
         <p class="eyebrow">Linha Torresmo</p>
         <h2 id="launch-title"><span>Novos cortes</span><span>temperados</span></h2>
+        <p>Cortes suínos já temperados. O teu cliente só prepara, e a tua prateleira ganha uma linha nova sem trabalho de açougue.</p>
       </div>
       <div class="launches__carousel">
         <ul class="launches__track" id="launch-track" tabindex="0" aria-label="Cortes suínos temperados da Torresmo">
@@ -127,7 +128,7 @@ function brandList() {
         <p class="eyebrow eyebrow--light">Família Ideal</p>
         <h2 id="brands-title"><span>Nossas</span><span>marcas</span></h2>
       </div>
-      <ul class="brands">${brands.map(brand => `<li data-reveal><span class="brands__plate">${img(brand)}</span></li>`).join('')}</ul>
+      <ul class="brands">${brands.map(brand => `<li data-reveal><span class="brands__plate">${img(brand)}<span class="brands__role">${brand.role}</span></span></li>`).join('')}</ul>
     </div>
   </section>`
 }
@@ -142,7 +143,7 @@ function history() {
       <figure class="history__archive">${img(photo.archive)}</figure>
       <div class="history__story">
         <p>No começo, nossa família preparava os produtos para servir na própria churrascaria, em Ananindeua.</p>
-        <p>Os pedidos cresceram e o que saía da nossa cozinha começou a chegar às prateleiras dos supermercados do Pará.</p>
+        <p>Os pedidos cresceram, a cozinha virou fábrica e o que a gente servia na mesa começou a chegar às prateleiras dos supermercados do Pará. É esse mesmo produto que o teu cliente já conhece.</p>
       </div>
     </div>
     <figure class="history__present" aria-labelledby="team-title">
@@ -161,7 +162,7 @@ function resale() {
       <div class="resale__copy" data-reveal>
         <p class="eyebrow eyebrow--light">Comercial Ideal</p>
         <h2 id="resale-title"><span>Quer revender os</span><span>produtos da Ideal?</span></h2>
-        <p>Converse com nossa equipe comercial para conhecer os produtos e as condições de compra.</p>
+        <p>Pede o catálogo completo e as condições de compra pelo WhatsApp. A equipe comercial responde direto, sem cadastro e sem espera de formulário.</p>
         ${button(whatsappLinks.resale, 'Quero revender', true)}
       </div>
       <picture class="resale__media">

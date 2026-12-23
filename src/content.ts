@@ -55,7 +55,7 @@ export const proof = [
   { value: '1992', label: 'produzindo em Ananindeua' },
   { value: '5 marcas', label: 'no portfólio da Ideal' },
   { value: '7 linhas', label: 'de produtos para revenda' },
-  { value: 'Para o seu negócio', label: 'supermercados, distribuidores e restaurantes' },
+  { value: 'Mix completo', label: 'para a prateleira e para a cozinha' },
 ] as const
 
 export function familyLink(name: string) {
@@ -78,20 +78,20 @@ export const photo = {
 }
 
 export const brands = [
-  { src: '/images/marcas/ideal.png', alt: company.name, width: 420, height: 420 },
-  { src: '/images/marcas/torresmo.png', alt: 'Torresmo', width: 380, height: 124 },
-  { src: '/images/marcas/tucuruvi.png', alt: 'Tucuruvi', width: 295, height: 240 },
-  { src: '/images/marcas/chourico-para.png', alt: 'Chouriço Pará', width: 295, height: 240 },
-  { src: '/images/marcas/chourico-dparana.png', alt: 'Chouriço D’Paraná', width: 380, height: 174 },
+  { src: '/images/marcas/ideal.png', alt: company.name, width: 420, height: 420, role: 'A marca da casa desde 1992.' },
+  { src: '/images/marcas/torresmo.png', alt: 'Torresmo', width: 380, height: 124, role: 'Cortes temperados e salgados suínos.' },
+  { src: '/images/marcas/tucuruvi.png', alt: 'Tucuruvi', width: 295, height: 240, role: 'Farofas e pratos prontos da churrascaria.' },
+  { src: '/images/marcas/chourico-para.png', alt: 'Chouriço Pará', width: 295, height: 240, role: 'O chouriço bovino paraense.' },
+  { src: '/images/marcas/chourico-dparana.png', alt: 'Chouriço D’Paraná', width: 380, height: 174, role: 'Chouriço defumado tradicional.' },
 ] as const
 
 export const families = [
-  { file: 'calabresa', alt: 'Embalagem de linguiça calabresa Ideal', width: 132, height: 158, name: 'Linguiças', description: 'Calabresa, fininha, palito e feijoadinha.' },
+  { file: 'calabresa', alt: 'Embalagem de linguiça calabresa Ideal', width: 132, height: 158, name: 'Linguiças', description: 'Calabresa, fininha, palito e feijoadinha para prateleira e feijoada.' },
   { file: 'chourico', alt: 'Embalagem e chouriço D’Paraná defumado', width: 197, height: 176, name: 'Chouriços defumados', description: 'Chouriço D’Paraná, Chouriço Bovino Pará e Chouriço Torresmo.' },
   { file: 'paio', alt: 'Embalagem e paios secos', width: 228, height: 220, name: 'Paios', description: 'Paio seco e paio em banha.' },
-  { file: 'kit-feijoada', alt: 'Kit feijoada Torresmo', width: 234, height: 215, name: 'Salgados suínos', description: 'Kit feijoada, costelinha e pernil salgado.' },
-  { file: 'farofa', alt: 'Embalagem de farofa tradicional Tucuruvi', width: 145, height: 219, name: 'Farofas prontas', description: 'Farofa Tucuruvi tradicional e de bacon.' },
-  { file: 'manicoba', alt: 'Pote de Maniçoba Paraense', width: 265, height: 176, name: 'Pratos prontos', description: 'Maniçoba Paraense, Maniçoba Tucuruvi e feijoada.' },
+  { file: 'kit-feijoada', alt: 'Kit feijoada Torresmo', width: 234, height: 215, name: 'Salgados suínos', description: 'Kit feijoada, costelinha e pernil salgado, prontos para o preparo.' },
+  { file: 'farofa', alt: 'Embalagem de farofa tradicional Tucuruvi', width: 145, height: 219, name: 'Farofas prontas', description: 'Farofa Tucuruvi tradicional e de bacon, para acompanhar e para revender.' },
+  { file: 'manicoba', alt: 'Pote de Maniçoba Paraense', width: 265, height: 176, name: 'Pratos prontos', description: 'Maniçoba paraense, maniçoba Tucuruvi e feijoada, do jeito que o paraense conhece.' },
   { file: 'bacon', alt: 'Embalagens de bacon em cubos', width: 196, height: 218, name: 'Bacons', description: 'Bacon em manta, em tablete e em cubos.' },
 ] as const
 

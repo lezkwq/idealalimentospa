@@ -156,7 +156,8 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible { outline: 3
 .brands { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .brands li { min-width: 0; }
 .brands li:last-child { grid-column: 1 / -1; width: calc((100% - 16px) / 2); justify-self: center; }
-.brands__plate { display: grid; place-items: center; height: 100%; min-height: 112px; padding: 20px; border-radius: 24px; background: #fff; box-shadow: 0 12px 28px #370f0f26; }
+.brands__plate { display: grid; place-items: center; align-content: center; gap: 12px; height: 100%; min-height: 150px; padding: 20px 16px; border-radius: 24px; background: #fff; box-shadow: 0 12px 28px #370f0f26; text-align: center; }
+.brands__role { color: #6b3a35; font-size: 13px; line-height: 1.45; }
 .brands img { width: auto; max-width: min(190px, 100%); max-height: 82px; object-fit: contain; }
 
 .history { background: var(--cream-light); scroll-margin-block-start: 16px; }
@@ -251,7 +252,7 @@ footer :focus-visible { outline-color: var(--yellow); }
   .launches__track { grid-auto-columns: calc((100% - 40px) / 2.35); gap: 20px; }
   .launches__track figure { border-radius: 36px; }
   .brands { gap: 20px; }
-  .brands__plate { min-height: 132px; }
+  .brands__plate { min-height: 168px; }
   .history__origin { padding-block: 92px 84px; }
   .history__year { font-size: 92px; }
   .history__caption h3 { font-size: 56px; }

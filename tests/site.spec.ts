@@ -215,6 +215,9 @@ test('Mensagens comerciais e de RH preservadas e contatos íntegros', async ({ p
     'mailto:ideal.alimentos07548733@gmail.com', 'tel:+5591987645399', 'mailto:ideal_alimentos@yahoo.com.br',
     'tel:+559132353733',
   ].sort())
+  await expect(page.getByText('Mix completo', { exact: true })).toBeVisible()
+  await expect(page.getByText('Cortes suínos já temperados. O teu cliente só prepara, e a tua prateleira ganha uma linha nova sem trabalho de açougue.')).toBeVisible()
+  await expect(page.getByText('A marca da casa desde 1992.')).toBeVisible()
   await expect(page.getByRole('heading', { name: 'SAC', exact: true })).toBeVisible()
   await expect(page.getByRole('link', { name: '(91) 3235-3733', exact: true })).toHaveAttribute('href', 'tel:+559132353733')
   await expect(page.getByRole('link', { name: 'Instagram @ideal.alimentospa' })).toHaveAttribute('href', 'https://www.instagram.com/ideal.alimentospa/')

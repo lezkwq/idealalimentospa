@@ -55,7 +55,7 @@ test('A estrutura corresponde à galeria e às fotografias reais aprovadas', asy
   assert.doesNotMatch(home, /Sugestões de preparo|Ampliar foto|id="previous"|id="next"|id="range"|<dialog|\/preparos\/|revenda\.jpg/)
   assert.doesNotMatch(home, /Contato por setor|A linha Torresmo tem oito opções/)
   assert.match(home, /Quer revender os<\/span><span>produtos da Ideal\?/)
-  assert.match(home, /Desde 1992, produzimos alimentos em Ananindeua para supermercados, distribuidores e restaurantes\./)
+  assert.match(home, /Desde 1992, produzimos em Ananindeua alimentos para supermercados, mercadinhos, distribuidores, açougues e restaurantes do Pará\./)
   await assert.rejects(readdir(new URL('images/preparos/', dist)), { code: 'ENOENT' })
   await assert.rejects(readFile(new URL('images/campanha/revenda.jpg', dist)), { code: 'ENOENT' })
   const script = await readFile(new URL('../src/main.ts', import.meta.url), 'utf8')
