@@ -288,6 +288,7 @@ footer :focus-visible { outline-color: var(--yellow); }
   .brands { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .brands li:last-child { grid-column: auto; width: 100%; }
   .history__origin { grid-template-columns: minmax(0, 514px) minmax(0, 1fr); grid-template-areas: 'archive heading' 'archive story'; grid-template-rows: auto auto; gap: 18px clamp(44px, 5vw, 72px); }
+  .history__archive { align-self: center; }
   .history__heading { align-self: end; text-align: left; }
   .history__story { align-self: start; margin-inline: 0; text-align: left; }
   .history__present { min-height: 0; aspect-ratio: 1158 / 429; }
