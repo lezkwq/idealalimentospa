@@ -105,11 +105,11 @@ function history() {
         <p>Os pedidos cresceram e o que saía da nossa cozinha começou a chegar às prateleiras dos supermercados do Pará.</p>
       </div>
     </div>
-    <figure class="history__present">
+    <figure class="history__present" aria-labelledby="team-title">
       ${img(photo.team)}
       <figcaption class="history__caption">
-        <h3>Nossa equipe hoje</h3>
-        <p>Com o tempo, investimos em tecnologia e ampliamos a produção. Hoje, nossa equipe cuida da qualidade de cada produto que sai da fábrica.</p>
+        <h3 id="team-title">Nossa equipe hoje</h3>
+        <p><span class="history__description-full">Com o tempo, investimos em tecnologia e ampliamos a produção. Hoje, nossa equipe cuida da qualidade de cada produto que sai da fábrica.</span><span class="history__description-short">Nossa equipe cuida da qualidade de cada produto que sai da fábrica.</span></p>
       </figcaption>
     </figure>
   </section>`
@@ -117,12 +117,16 @@ function history() {
 
 function resale() {
   return `<section class="resale" id="revenda" aria-labelledby="resale-title">
+    <picture class="resale__media">
+      <source media="(max-width: 700px)" srcset="/images/campanha/revenda-supermercado-mobile.jpg" width="1080" height="1350">
+      ${img({ src: '/images/campanha/revenda-supermercado-desktop.jpg', alt: 'Ambientação publicitária ilustrativa de um corredor de supermercado com produtos refrigerados', width: 2160, height: 864 })}
+    </picture>
     <div class="wrap resale__inner">
       <div data-reveal>
         <h2 id="resale-title">Quer revender os produtos da Ideal?</h2>
         <p>Converse com nossa equipe comercial para conhecer os produtos e as condições de compra.</p>
       </div>
-      ${button(whatsappLinks.resale, 'Quero revender')}
+      ${button(whatsappLinks.resale, 'Quero revender', true)}
     </div>
   </section>`
 }
@@ -132,7 +136,7 @@ function recruiting() {
     <div class="wrap recruiting__inner">
       <div data-reveal>
         <h2 id="hr-title">Trabalhe conosco</h2>
-        <p>Para enviar seu currículo, fale diretamente com a nossa equipe de Recursos Humanos.</p>
+        <p>Quer fazer parte da equipe da Ideal Alimentos? Envie seu currículo diretamente ao nosso setor de Recursos Humanos.</p>
       </div>
       <div class="recruiting__actions">
         ${button(whatsappLinks.hr, 'Enviar currículo pelo WhatsApp')}
@@ -179,7 +183,7 @@ function footer() {
 
 export function renderHome() {
   return `${header()}<main id="conteudo" tabindex="-1">
-    ${hero()}${productLines()}${newProducts()}${brandList()}${history()}${resale()}${recruiting()}
+    ${hero()}${productLines()}${newProducts()}${brandList()}${history()}${recruiting()}${resale()}
   </main>${footer()}
   <a class="floating" href="${whatsappLinks.sales}" ${external} aria-label="Falar com o comercial pelo WhatsApp" hidden>
     ${img({ src: '/images/site/whatsapp.png', width: 128, height: 128, alt: '' })}

@@ -137,23 +137,33 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible { outline: 2
 .history__archive img { width: 100%; border: 3px solid #e8decc; }
 .history__story { grid-area: story; line-height: 1.65; }
 .history__story p + p { margin-top: 13px; }
-.history__present { width: min(100%, 1480px); margin-inline: auto; background: var(--wine); color: #fff; }
-.history__present > img { width: 100%; height: auto; }
-.history__caption { padding: 24px var(--side) 30px; }
-.history__caption h3 { color: #fff; font-size: 23px; }
-.history__caption p { max-width: 61ch; margin: 11px 0 0; font-size: 16px; }
+.history__present { display: grid; grid-template-columns: minmax(0,1fr); isolation: isolate; text-align: center; }
+.history__present > img { grid-area: 1 / 1; width: 100%; height: auto; }
+.history__present::before { content: ''; grid-area: 1 / 1; z-index: 1; background: linear-gradient(180deg, #00000059 0%, #00000059 42%, #000000b8 100%); pointer-events: none; }
+.history__caption { display: contents; }
+.history__caption h3 { grid-area: 1 / 1; z-index: 2; align-self: end; padding: 12px 22px; color: #fff; font-size: clamp(26px,7vw,30px); }
+.history__caption p { grid-area: 2 / 1; max-width: 650px; margin-inline: auto; padding: 17px 22px 24px; color: var(--ink); font-size: 16px; line-height: 1.5; }
+.history__description-full { display: none; }
 
-/* Commercial contact and recruitment have separate destinations. */
-.resale { padding-block: 37px 41px; background: var(--cream); }
-.resale__inner { display: grid; justify-items: start; gap: 22px; }
-.resale h2 { max-width: 25ch; }
-.resale p { margin-top: 12px; max-width: 55ch; }
-.recruiting { background: #fff; padding-block: 35px 40px; scroll-margin-block-start: 12px; }
-.recruiting__inner { display: grid; gap: 21px; }
-.recruiting h2 { margin-bottom: 11px; }
-.recruiting__inner > div:first-child { max-width: 58ch; }
-.recruiting__actions { display: grid; justify-items: start; gap: 4px; }
-.recruiting__actions > a:last-child { display: flex; align-items: center; min-height: 44px; color: var(--wine); font-size: 16px; }
+/* Recruitment follows the team photograph as a centered invitation. */
+.recruiting { background: #fff; padding-block: 50px; scroll-margin-block-start: 12px; text-align: center; }
+.recruiting__inner { width: min(600px,calc(100% - var(--side) * 2)); }
+.recruiting h2 { margin-bottom: 14px; }
+.recruiting__actions { display: grid; justify-items: center; gap: 10px; margin-top: 24px; }
+.recruiting__actions > a:last-child { display: flex; align-items: center; min-height: 44px; color: var(--wine); font-size: 16px; text-decoration: none; }
+.recruiting__actions > a:last-child:is(:hover,:focus-visible) { color: var(--red); text-decoration: underline; }
+
+/* The retail photograph closes the page with a commercial invitation. */
+.resale { display: grid; align-items: center; position: relative; isolation: isolate; min-height: 400px; padding-block: 44px; background: var(--ink); color: #fff; text-align: center; }
+.resale__media, .resale__media img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.resale__media { z-index: -2; }
+.resale__media img { object-fit: cover; object-position: center; }
+.resale::before { content: ''; position: absolute; z-index: -1; inset: 0; background: #0000008a; pointer-events: none; }
+.resale__inner { width: min(700px,calc(100% - 48px)); }
+.resale h2 { color: #fff; font-size: clamp(28px,7.5vw,34px); }
+.resale p { margin: 16px auto 0; max-width: 650px; font-size: 16px; }
+.resale .button { margin-top: 24px; }
+.resale :focus-visible { outline-color: var(--yellow); }
 
 /* Footer hierarchy follows the buyer's contact priority. */
 footer { background: var(--dark-wine); color: #f8efeb; }
@@ -217,11 +227,13 @@ footer :focus-visible { outline-color: var(--yellow); }
   .brands img { max-width: min(200px,100%); max-height: 105px; }
   .history__origin { padding-block: 52px; }
   .history__year { font-size: 60px; }
-  .history__caption { text-align: center; padding-block: 26px 35px; }
-  .history__caption h3 { font-size: 29px; }
-  .history__caption p { margin-inline: auto; font-size: 18px; }
-  .resale, .recruiting { padding-block: 45px 50px; }
-  .resale__inner, .recruiting__inner { grid-template-columns: 1fr auto; gap: 38px; align-items: center; }
+  .history__caption { display: block; grid-area: 1 / 1; z-index: 2; align-self: end; width: min(650px,calc(100% - 48px)); margin-inline: auto; padding-block: 26px; }
+  .history__caption h3 { padding: 0; font-size: clamp(36px,3vw,44px); }
+  .history__caption p { padding: 0; margin-top: 14px; color: #fff; font-size: 18px; line-height: 1.55; }
+  .recruiting { padding-block: 75px; }
+  .resale { min-height: clamp(380px,30vw,460px); padding-block: 48px; }
+  .resale h2 { font-size: clamp(40px,3.3vw,48px); }
+  .resale p { font-size: 19px; }
   .footer__columns { grid-template-columns: 1fr 1fr; column-gap: 45px; }
   .footer__identity { grid-column: 1 / -1; }
   .footer__base { display: flex; align-items: center; justify-content: space-between; gap: 35px; }
@@ -247,6 +259,8 @@ footer :focus-visible { outline-color: var(--yellow); }
   .history__heading { align-self: end; }
   .history__story { align-self: start; max-width: 48ch; }
   .history__heading h2 { font-size: clamp(29px,3vw,38px); }
+  .history__description-full { display: inline; }
+  .history__description-short { display: none; }
   .footer__inner { padding-block: 52px 24px; }
   .footer__columns { grid-template-columns: 1fr 1.08fr 1.15fr; grid-template-areas: 'identity sales others'; gap: clamp(30px,5vw,75px); }
   .footer__identity { grid-area: identity; }

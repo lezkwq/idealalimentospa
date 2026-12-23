@@ -26,7 +26,7 @@ test('As duas rotas incluem conteúdo estático e metadados', () => {
 
 test('As fotos selecionadas são JPEGs físicos, distintos e referenciados', async () => {
   const hashes = new Set()
-  for (const [folder, count] of [['historia', 2], ['tradicionais', 7], ['torresmo', 8], ['campanha', 2]]) {
+  for (const [folder, count] of [['historia', 2], ['tradicionais', 7], ['torresmo', 8], ['campanha', 4]]) {
     const dir = new URL(`images/${folder}/`, dist)
     const names = await readdir(dir)
     assert.equal(names.length, count)
@@ -38,7 +38,7 @@ test('As fotos selecionadas são JPEGs físicos, distintos e referenciados', asy
       assert.ok(home.includes(`/images/${folder}/${name}`))
     }
   }
-  assert.equal(hashes.size, 19)
+  assert.equal(hashes.size, 21)
   for (const [folder, count] of [['marcas', 5], ['site', 7]]) {
     const dir = new URL(`images/${folder}/`, dist)
     const names = await readdir(dir)
@@ -62,4 +62,15 @@ test('A estrutura corresponde à galeria e às fotografias reais aprovadas', asy
   assert.doesNotMatch(script, /#previous|#next|#range|photo-viewer|photoPan|photoZoom|updateCarousel/)
   const render = await readFile(new URL('../src/render.ts', import.meta.url), 'utf8')
   assert.doesNotMatch(render, /photoLink|photoViewer/)
+})
+
+test('Equipe autêntica, sequência institucional e ambientação de revenda', async () => {
+  const team = await readFile(new URL('images/historia/equipe.jpg', dist))
+  assert.equal(createHash('sha256').update(team).digest('hex'), 'bb0c9f5a26134eda07d6a0f4c5e701588eea35dae1bcc93d02077e998a4e553f')
+  const positions = ['class="wrap history__origin"', 'class="history__present"', 'id="rh"', 'id="revenda"', 'id="contato"']
+    .map(marker => home.indexOf(marker))
+  assert.ok(positions.every((position, index) => position >= 0 && (index === 0 || position > positions[index - 1])))
+  assert.match(home, /Quer fazer parte da equipe da Ideal Alimentos\? Envie seu currículo diretamente ao nosso setor de Recursos Humanos\./)
+  assert.match(home, /srcset="\/images\/campanha\/revenda-supermercado-mobile\.jpg"/)
+  assert.match(home, /src="\/images\/campanha\/revenda-supermercado-desktop\.jpg"[^>]*loading="lazy"/)
 })

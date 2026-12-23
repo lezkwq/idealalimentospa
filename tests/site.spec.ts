@@ -55,6 +55,7 @@ for (const [width, height] of screens) {
     await expect(page.locator('#previous,#next,#range,dialog,[data-photo]')).toHaveCount(0)
     await expect(page.getByText('Sugestões de preparo', { exact: true })).toHaveCount(0)
     await expect(page.getByText('Ampliar foto', { exact: true })).toHaveCount(0)
+    await expect(page.locator('#revenda img')).toHaveAttribute('loading', 'lazy')
     const cta = (await page.getByRole('link', { name: 'Falar com o comercial', exact: true }).boundingBox())!
     expect(cta.y + cta.height).toBeLessThan(height)
 
@@ -95,6 +96,48 @@ for (const [width, height] of screens) {
     }
     const heroAssets = [...assets.keys()].filter(url => url.includes('/campanha/hero-'))
     expect(heroAssets).toEqual([baseURL + (width <= 900 ? '/images/campanha/hero-mobile.jpg' : '/images/campanha/hero-desktop.jpg')])
+    const retailAssets = [...assets.keys()].filter(url => url.includes('/campanha/revenda-supermercado-'))
+    expect(retailAssets).toEqual([baseURL + `/images/campanha/revenda-supermercado-${width <= 700 ? 'mobile' : 'desktop'}.jpg`])
+    const layout = await page.evaluate(() => {
+      const team = document.querySelector<HTMLElement>('.history__present')!
+      const image = team.querySelector('img')!
+      const heading = team.querySelector('h3')!
+      const description = team.querySelector('p')!
+      const bounds = (el: Element) => {
+        const { x, y, width, height, bottom } = el.getBoundingClientRect()
+        return { x, y, width, height, bottom }
+      }
+      return {
+        team: bounds(team), image: bounds(image), heading: bounds(heading), description: bounds(description),
+        background: getComputedStyle(team).backgroundColor,
+        opacity: [team, heading, description].map(el => getComputedStyle(el).opacity),
+        colors: [heading, description].map(el => getComputedStyle(el).color),
+        rh: bounds(document.querySelector('#rh')!), resale: bounds(document.querySelector('#revenda')!),
+        footer: bounds(document.querySelector('footer')!),
+      }
+    })
+    expect(layout.team.x).toBe(0)
+    expect(layout.team.width).toBe(width)
+    expect(layout.image.width).toBe(width)
+    expect(layout.image.height).toBeCloseTo(width * 429 / 1158, 1)
+    expect(layout.heading.y).toBeGreaterThan(layout.image.y)
+    expect(layout.heading.bottom).toBeLessThanOrEqual(layout.image.bottom + 1)
+    expect(layout.background).toBe('rgba(0, 0, 0, 0)')
+    expect(layout.opacity).toEqual(['1', '1', '1'])
+    expect(layout.colors[0]).toBe('rgb(255, 255, 255)')
+    if (width <= 700) {
+      expect(layout.description.y).toBeGreaterThanOrEqual(layout.image.bottom - 1)
+      expect(layout.colors[1]).toBe('rgb(48, 37, 39)')
+    } else {
+      expect(layout.description.y).toBeGreaterThan(layout.heading.y)
+      expect(layout.description.bottom).toBeLessThanOrEqual(layout.image.bottom + 1)
+      expect(layout.colors[1]).toBe('rgb(255, 255, 255)')
+    }
+    expect(layout.team.bottom).toBeLessThanOrEqual(layout.rh.y + 1)
+    expect(layout.rh.bottom).toBeLessThanOrEqual(layout.resale.y + 1)
+    expect(layout.resale.bottom).toBeLessThanOrEqual(layout.footer.y + 1)
+    await expect(page.locator('.recruiting__actions a[href^="tel:"]')).toHaveCSS('text-decoration-line', 'none')
+    await expect(page.getByRole('link', { name: 'Quero revender', exact: true })).toHaveCSS('background-color', 'rgb(255, 211, 40)')
     expect([...assets.keys()].filter(url => /preparos|revenda\.jpg/.test(url))).toEqual([])
     expect(assets.size).toBeGreaterThanOrEqual(24)
     expect(errors).toEqual([])
@@ -121,7 +164,7 @@ test('Menu, Escape, foco, âncoras, flutuante e ambas as rotas', async ({ page }
   await expect(menu).toHaveAttribute('aria-expanded', 'false')
   await page.evaluate(() => window.scrollBy(0, 30))
   await expect(floating).toBeVisible()
-  for (const selector of ['#linha-torresmo', '#revenda', '#rh', '#contato']) {
+  for (const selector of ['#linha-torresmo', '.history__present', '#rh', '#revenda', '#contato']) {
     await page.locator(selector).scrollIntoViewIfNeeded()
     await expect(floating).toBeHidden()
   }
@@ -215,6 +258,19 @@ test('Revelação única e reflow na largura efetiva de zoom de 200%', async ({ 
   await page.setViewportSize({ width: 640, height: 360 })
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(640)
   await expect(page.getByRole('button', { name: 'Menu' })).toBeVisible()
+  const recruitment = page.getByRole('link', { name: 'Enviar currículo pelo WhatsApp', exact: true })
+  await recruitment.focus()
+  await expect(recruitment).toBeFocused()
+  const buttonBounds = (await recruitment.boundingBox())!
+  expect(buttonBounds.x + buttonBounds.width / 2).toBeCloseTo(320, 0)
+  await page.keyboard.press('Tab')
+  const phone = page.locator('.recruiting__actions a[href^="tel:"]')
+  await expect(phone).toBeFocused()
+  await expect(phone).toHaveAttribute('href', 'tel:+5591984174349')
+  await expect(phone).toHaveCSS('outline-style', 'solid')
+  await expect(phone).toHaveCSS('text-decoration-line', 'underline')
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('link', { name: 'Quero revender', exact: true })).toBeFocused()
 })
 
 test('Arraste com mouse, toque, rolagem vertical e mudança de orientação', async ({ browser, baseURL }) => {

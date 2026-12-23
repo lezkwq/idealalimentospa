@@ -6,7 +6,7 @@ const nav = document.querySelector<HTMLElement>('#nav')!
 const floating = document.querySelector<HTMLAnchorElement>('.floating')!
 const heroSection = document.querySelector<HTMLElement>('#inicio')
 
-const suppressedBy = document.querySelectorAll<HTMLElement>('#linha-torresmo, #revenda, #rh, #contato')
+const suppressedBy = document.querySelectorAll<HTMLElement>('#linha-torresmo, .history__present, #revenda, #rh, #contato')
 
 function updateFloating() {
   const heroAbove = heroSection && heroSection.getBoundingClientRect().bottom <= 0
