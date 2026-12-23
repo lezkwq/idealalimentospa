@@ -6,6 +6,7 @@ export const company = {
   district: 'Guanabara',
   city: 'Ananindeua',
   region: 'PA',
+  postalCode: '67013-000',
 } as const
 
 type Contact = { label: string; href: string }

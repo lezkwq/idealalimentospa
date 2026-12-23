@@ -235,7 +235,7 @@ function footer() {
         </section>
         <div class="footer__identity">
           ${img(brands[0])}
-          <address>${company.street}<br>${company.district}, ${company.city}, ${company.region}</address>
+          <address>${company.street}<br>${company.district}, ${company.city}, ${company.region}, CEP ${company.postalCode}</address>
           <ul class="socials">
             ${socials.map(social => `<li><a href="${social.href}" ${external}>${img({ src: `/images/site/${social.icon}.png`, width: 64, height: 64, alt: '' })}${social.label}</a></li>`).join('')}
           </ul>
