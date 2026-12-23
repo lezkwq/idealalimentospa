@@ -213,7 +213,10 @@ test('Mensagens comerciais e de RH preservadas e contatos íntegros', async ({ p
     'tel:+5591984174349', 'tel:+5591981095943', 'tel:+5591984174348', 'tel:+5591984029921',
     'mailto:idealalimentos.comercial@gmail.com', 'tel:+5591984174348',
     'mailto:ideal.alimentos07548733@gmail.com', 'tel:+5591987645399', 'mailto:ideal_alimentos@yahoo.com.br',
+    'tel:+559132353733',
   ].sort())
+  await expect(page.getByRole('heading', { name: 'SAC', exact: true })).toBeVisible()
+  await expect(page.getByRole('link', { name: '(91) 3235-3733', exact: true })).toHaveAttribute('href', 'tel:+559132353733')
   await expect(page.getByRole('link', { name: 'Instagram @ideal.alimentospa' })).toHaveAttribute('href', 'https://www.instagram.com/ideal.alimentospa/')
   await expect(page.getByRole('link', { name: 'Facebook Ideal Alimentos' })).toHaveAttribute('href', 'https://www.facebook.com/share/1ADyFwo2mm/')
   await expect(page.getByText('Contato por setor', { exact: true })).toHaveCount(0)

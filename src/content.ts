@@ -31,6 +31,7 @@ export const departments = [
       mail('idealalimentos.comercial@gmail.com'),
     ],
   },
+  { title: 'SAC', contacts: [phone('(91) 3235-3733', '559132353733')] },
   {
     title: 'Logística e faturamento',
     contacts: [logistics, mail('ideal.alimentos07548733@gmail.com')],
