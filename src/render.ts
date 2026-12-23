@@ -1,4 +1,4 @@
-import { brands, company, departments, families, hr, launches, nav, photo, privacy, socials, whatsappLinks } from './content'
+import { brands, company, departments, families, familyLink, hr, launches, nav, photo, privacy, proof, socials, whatsappLinks } from './content'
 
 const external = 'target="_blank" rel="noopener noreferrer"'
 type ImageAsset = { src: string; alt: string; width: number; height: number }
@@ -13,19 +13,29 @@ function launchPhoto(file: string, attributes?: string) {
 
 const skip = '<a class="skip" href="#conteudo">Pular para o conteúdo</a>'
 
-function button(href: string, label: string, yellow = false) {
-  return `<a class="button${yellow ? ' button--yellow' : ''}" href="${href}" ${external}>${label}</a>`
+function button(href: string, label: string, yellow = false, variant = '') {
+  return `<a class="button${yellow ? ' button--yellow' : ''}${variant ? ` button--${variant}` : ''}" href="${href}" ${external}>${label}</a>`
 }
 
 function header() {
   return `${skip}<header class="header">
+    <div class="topbar">
+      <div class="wrap topbar__inner">
+        <span class="topbar__place">Ananindeua, PA</span>
+        <div class="topbar__links">
+          <a href="${whatsappLinks.sales}" ${external}>Comercial (91) 98109-5943</a>
+          <a href="${socials[0].href}" ${external}>Instagram</a>
+        </div>
+      </div>
+    </div>
     <div class="wrap header__inner">
-      <a class="header__logo" href="#inicio">${img(brands[0], '')}</a>
+      <a class="header__logo" href="#inicio" aria-label="Ideal Alimentos, voltar ao início">${img(brands[0], '')}</a>
       <button id="menu-button" class="menu-button" type="button" aria-controls="nav" aria-expanded="false" hidden>Menu</button>
       <div class="nav-panel">
         <nav id="nav" aria-label="Navegação principal">
           ${nav.map(([text, id]) => `<a href="#${id}">${text}</a>`).join('')}
         </nav>
+        ${button(whatsappLinks.sales, 'WhatsApp comercial', true, 'header')}
       </div>
     </div>
   </header>`
@@ -42,6 +52,7 @@ function hero() {
     </figure>
     <div class="wrap hero__inner">
       <div class="hero__copy">
+        <p class="eyebrow eyebrow--light">Indústria de alimentos em Ananindeua</p>
         <h1 id="hero-title">Da nossa fábrica para as prateleiras do Pará</h1>
         <p>Desde 1992, produzimos alimentos em Ananindeua para supermercados, distribuidores e restaurantes.</p>
         ${button(whatsappLinks.sales, 'Falar com o comercial', true)}
@@ -50,21 +61,35 @@ function hero() {
   </section>`
 }
 
-function productLines() {
-  return `<section class="wrap section" id="produtos" aria-labelledby="products-title">
-    <div class="section-heading" data-reveal>
-      <h2 id="products-title">Nossas linhas de produtos</h2>
-      <p>Conheça alguns dos produtos que fabricamos em Ananindeua.</p>
+function proofBand() {
+  return `<section class="proof" aria-label="Resumo comercial da Ideal Alimentos">
+    <div class="wrap proof__grid">
+      ${proof.map(item => `<div class="proof__item" data-reveal><strong>${item.value}</strong><span>${item.label}</span></div>`).join('')}
     </div>
-    <ul class="families">
-      ${families.map(line => `<li>
-        <div class="families__media">
-          ${img({ src: `/images/tradicionais/${line.file}.jpg`, alt: line.alt, width: line.width, height: line.height })}
-        </div>
-        <h3>${line.name}</h3>
-        <p>${line.description}</p>
-      </li>`).join('')}
-    </ul>
+  </section>`
+}
+
+function productLines() {
+  return `<section class="products" id="produtos" aria-labelledby="products-title">
+    <div class="wrap">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Portfólio Ideal</p>
+        <h2 id="products-title"><span>Nossas linhas</span><span>de produtos</span></h2>
+        <p>Conheça alguns dos produtos que fabricamos em Ananindeua.</p>
+      </div>
+      <ul class="families">
+        ${families.map(line => `<li data-reveal>
+          <a class="families__card" href="${familyLink(line.name)}" ${external} aria-label="Consultar linha de ${line.name} pelo WhatsApp">
+            <span class="families__media">
+              ${img({ src: `/images/tradicionais/${line.file}.jpg`, alt: line.alt, width: line.width, height: line.height })}
+            </span>
+            <h3>${line.name}</h3>
+            <p>${line.description}</p>
+            <span class="families__call">Consultar linha</span>
+          </a>
+        </li>`).join('')}
+      </ul>
+    </div>
   </section>`
 }
 
@@ -73,22 +98,37 @@ function newProducts() {
     <div class="wrap">
       <div class="section-heading launches__heading" data-reveal>
         ${img(brands[1])}
-        <h2 id="launch-title">Conheça os novos cortes temperados</h2>
+        <p class="eyebrow">Linha Torresmo</p>
+        <h2 id="launch-title"><span>Novos cortes</span><span>temperados</span></h2>
       </div>
-      <ul class="launches__track" id="launch-track" tabindex="0" aria-label="Cortes suínos temperados da Torresmo">
-        ${launches.map(item => `<li><figure>${launchPhoto(item.file)}<figcaption>${item.name}</figcaption></figure></li>`).join('')}
-      </ul>
+      <div class="launches__carousel">
+        <ul class="launches__track" id="launch-track" tabindex="0" aria-label="Cortes suínos temperados da Torresmo">
+          ${launches.map(item => `<li><figure>${launchPhoto(item.file)}<figcaption><span>${item.name}</span></figcaption></figure></li>`).join('')}
+        </ul>
+        <div class="launch-controls" id="launch-controls">
+          <button class="launch-arrow" id="launch-prev" type="button" aria-label="Ver cortes anteriores"><span aria-hidden="true">‹</span></button>
+          <div class="launch-dots" id="launch-dots" aria-label="Escolher corte">
+            ${launches.map((item, index) => `<button type="button" data-launch-dot="${index}" aria-label="Ver ${item.name}"${index === 0 ? ' aria-current="true"' : ''}></button>`).join('')}
+          </div>
+          <button class="launch-arrow" id="launch-next" type="button" aria-label="Ver próximos cortes"><span aria-hidden="true">›</span></button>
+        </div>
+      </div>
       <div class="launch-call" id="linha-torresmo">
-        ${button(whatsappLinks.launches, 'Consultar a linha Torresmo', true)}
+        ${button(whatsappLinks.launches, 'Consultar a linha Torresmo', false, 'outline-red')}
       </div>
     </div>
   </section>`
 }
 
 function brandList() {
-  return `<section class="wrap section brand-section" id="marcas" aria-labelledby="brands-title">
-    <div class="section-heading" data-reveal><h2 id="brands-title">Nossas marcas</h2></div>
-    <ul class="brands">${brands.map(brand => `<li>${img(brand)}</li>`).join('')}</ul>
+  return `<section class="brand-section" id="marcas" aria-labelledby="brands-title">
+    <div class="wrap">
+      <div class="section-heading brand-section__heading" data-reveal>
+        <p class="eyebrow eyebrow--light">Família Ideal</p>
+        <h2 id="brands-title"><span>Nossas</span><span>marcas</span></h2>
+      </div>
+      <ul class="brands">${brands.map(brand => `<li data-reveal><span class="brands__plate">${img(brand)}</span></li>`).join('')}</ul>
+    </div>
   </section>`
 }
 
@@ -97,7 +137,7 @@ function history() {
     <div class="wrap history__origin">
       <div class="history__heading">
         <p class="history__year">1992</p>
-        <h2 id="history-title" data-reveal>Tudo começou na Churrascaria Tucuruvi</h2>
+        <h2 id="history-title" data-reveal><span>Tudo começou na</span><span>Churrascaria Tucuruvi</span></h2>
       </div>
       <figure class="history__archive">${img(photo.archive)}</figure>
       <div class="history__story">
@@ -117,16 +157,17 @@ function history() {
 
 function resale() {
   return `<section class="resale" id="revenda" aria-labelledby="resale-title">
-    <picture class="resale__media">
-      <source media="(max-width: 700px)" srcset="/images/campanha/revenda-supermercado-mobile.jpg" width="1080" height="1350">
-      ${img({ src: '/images/campanha/revenda-supermercado-desktop.jpg', alt: 'Ambientação publicitária ilustrativa de um corredor de supermercado com produtos refrigerados', width: 2160, height: 864 })}
-    </picture>
-    <div class="wrap resale__inner">
-      <div data-reveal>
-        <h2 id="resale-title">Quer revender os produtos da Ideal?</h2>
+    <div class="wrap resale__grid">
+      <div class="resale__copy" data-reveal>
+        <p class="eyebrow eyebrow--light">Comercial Ideal</p>
+        <h2 id="resale-title"><span>Quer revender os</span><span>produtos da Ideal?</span></h2>
         <p>Converse com nossa equipe comercial para conhecer os produtos e as condições de compra.</p>
+        ${button(whatsappLinks.resale, 'Quero revender', true)}
       </div>
-      ${button(whatsappLinks.resale, 'Quero revender', true)}
+      <picture class="resale__media">
+        <source media="(max-width: 700px)" srcset="/images/campanha/revenda-supermercado-mobile.jpg" width="1080" height="1350">
+        ${img({ src: '/images/campanha/revenda-supermercado-desktop.jpg', alt: 'Ambientação publicitária ilustrativa de um corredor de supermercado com produtos refrigerados', width: 2160, height: 864 })}
+      </picture>
     </div>
   </section>`
 }
@@ -134,7 +175,8 @@ function resale() {
 function recruiting() {
   return `<section class="recruiting" id="rh" aria-labelledby="hr-title">
     <div class="wrap recruiting__inner">
-      <div data-reveal>
+      <div class="recruiting__copy" data-reveal>
+        <p class="eyebrow">Recursos Humanos</p>
         <h2 id="hr-title">Trabalhe conosco</h2>
         <p>Quer fazer parte da equipe da Ideal Alimentos? Envie seu currículo diretamente ao nosso setor de Recursos Humanos.</p>
       </div>
@@ -183,7 +225,7 @@ function footer() {
 
 export function renderHome() {
   return `${header()}<main id="conteudo" tabindex="-1">
-    ${hero()}${productLines()}${newProducts()}${brandList()}${history()}${recruiting()}${resale()}
+    ${hero()}${proofBand()}${productLines()}${newProducts()}${brandList()}${history()}${resale()}${recruiting()}
   </main>${footer()}
   <a class="floating" href="${whatsappLinks.sales}" ${external} aria-label="Falar com o comercial pelo WhatsApp" hidden>
     ${img({ src: '/images/site/whatsapp.png', width: 128, height: 128, alt: '' })}

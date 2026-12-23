@@ -80,8 +80,8 @@ if (typeof IntersectionObserver === 'function' && typeof Element.prototype.anima
       observer.unobserve(target)
       if (reducedMotion.matches || target.contains(document.activeElement)) continue
       const effect = target.animate(
-        [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }],
-        { duration: 380, delay: Math.min(60, stagger), easing: 'ease-out', fill: 'backwards' },
+        [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 650, delay: Math.min(120, stagger), easing: 'ease-out', fill: 'backwards' },
       )
       effects.add(effect)
       effect.onfinish = effect.oncancel = () => effects.delete(effect)
@@ -100,7 +100,8 @@ function maxScroll() {
 
 function positions() {
   const end = maxScroll()
-  return [...new Set(slides.map(slide => Math.min(end, slide.offsetLeft)))]
+  const start = slides[0]?.offsetLeft ?? 0
+  return [...new Set(slides.map(slide => Math.min(end, slide.offsetLeft - start)))]
 }
 
 function destination(left: number) {
@@ -114,6 +115,38 @@ function step(direction: -1 | 1) {
     ? stops.find(left => left > current + 2)
     : stops.findLast(left => left < current - 2)
   if (stop !== undefined) destination(stop)
+}
+
+const launchControls = document.querySelector<HTMLElement>('#launch-controls')
+const launchPrev = document.querySelector<HTMLButtonElement>('#launch-prev')
+const launchNext = document.querySelector<HTMLButtonElement>('#launch-next')
+const launchDots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-launch-dot]'))
+
+function updateLaunchControls() {
+  if (!launchControls || !launchPrev || !launchNext) return
+  const stops = positions()
+  const current = stops.reduce((best, stop, index) => (
+    Math.abs(stop - track.scrollLeft) < Math.abs(stops[best] - track.scrollLeft) ? index : best
+  ), 0)
+  launchPrev.disabled = track.scrollLeft <= 2
+  launchNext.disabled = track.scrollLeft >= maxScroll() - 2
+  launchDots.forEach((dot, index) => {
+    if (index === current) dot.setAttribute('aria-current', 'true')
+    else dot.removeAttribute('aria-current')
+  })
+}
+
+if (launchControls && launchPrev && launchNext) {
+  launchControls.dataset.ready = ''
+  launchPrev.addEventListener('click', () => step(-1))
+  launchNext.addEventListener('click', () => step(1))
+  launchDots.forEach(dot => dot.addEventListener('click', () => {
+    const slide = slides[Number(dot.dataset.launchDot)]
+    if (slide) destination(Math.min(maxScroll(), slide.offsetLeft - (slides[0]?.offsetLeft ?? 0)))
+  }))
+  track.addEventListener('scroll', updateLaunchControls, { passive: true })
+  window.addEventListener('resize', updateLaunchControls)
+  updateLaunchControls()
 }
 
 track.addEventListener('keydown', event => {

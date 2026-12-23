@@ -54,7 +54,7 @@ test('As fotos selecionadas são JPEGs físicos, distintos e referenciados', asy
 test('A estrutura corresponde à galeria e às fotografias reais aprovadas', async () => {
   assert.doesNotMatch(home, /Sugestões de preparo|Ampliar foto|id="previous"|id="next"|id="range"|<dialog|\/preparos\/|revenda\.jpg/)
   assert.doesNotMatch(home, /Contato por setor|A linha Torresmo tem oito opções/)
-  assert.match(home, /Quer revender os produtos da Ideal\?/)
+  assert.match(home, /Quer revender os<\/span><span>produtos da Ideal\?/)
   assert.match(home, /Desde 1992, produzimos alimentos em Ananindeua para supermercados, distribuidores e restaurantes\./)
   await assert.rejects(readdir(new URL('images/preparos/', dist)), { code: 'ENOENT' })
   await assert.rejects(readFile(new URL('images/campanha/revenda.jpg', dist)), { code: 'ENOENT' })
@@ -67,7 +67,7 @@ test('A estrutura corresponde à galeria e às fotografias reais aprovadas', asy
 test('Equipe autêntica, sequência institucional e ambientação de revenda', async () => {
   const team = await readFile(new URL('images/historia/equipe.jpg', dist))
   assert.equal(createHash('sha256').update(team).digest('hex'), 'bb0c9f5a26134eda07d6a0f4c5e701588eea35dae1bcc93d02077e998a4e553f')
-  const positions = ['class="wrap history__origin"', 'class="history__present"', 'id="rh"', 'id="revenda"', 'id="contato"']
+  const positions = ['class="wrap history__origin"', 'class="history__present"', 'id="revenda"', 'id="rh"', 'id="contato"']
     .map(marker => home.indexOf(marker))
   assert.ok(positions.every((position, index) => position >= 0 && (index === 0 || position > positions[index - 1])))
   assert.match(home, /Quer fazer parte da equipe da Ideal Alimentos\? Envie seu currículo diretamente ao nosso setor de Recursos Humanos\./)

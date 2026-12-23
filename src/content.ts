@@ -50,6 +50,17 @@ export const whatsappLinks = {
   hr: whatsapp(hr.number, 'Oi! Vim pelo site da Ideal Alimentos.\n\nGostaria de encaminhar meu currículo para a equipe de Recursos Humanos. Posso enviar por aqui?'),
 } as const
 
+export const proof = [
+  { value: '1992', label: 'produzindo em Ananindeua' },
+  { value: '5 marcas', label: 'no portfólio da Ideal' },
+  { value: '7 linhas', label: 'de produtos para revenda' },
+  { value: 'Para o seu negócio', label: 'supermercados, distribuidores e restaurantes' },
+] as const
+
+export function familyLink(name: string) {
+  return whatsapp(eder.number, `Oi Eder! Vim pelo site da Ideal Alimentos.\n\nQuero conhecer a linha de ${name.toLowerCase()} para o meu negócio. Pode me enviar os produtos e as condições de compra?`)
+}
+
 export const socials = [
   { label: 'Instagram @ideal.alimentospa', href: 'https://www.instagram.com/ideal.alimentospa/', icon: 'instagram' },
   { label: 'Facebook Ideal Alimentos', href: 'https://www.facebook.com/share/1ADyFwo2mm/', icon: 'facebook' },
