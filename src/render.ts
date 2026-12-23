@@ -142,15 +142,16 @@ function history() {
       </div>
       <figure class="history__archive">${img(photo.archive)}</figure>
       <div class="history__story">
-        <p>No começo, nossa família preparava os produtos para servir na própria churrascaria, em Ananindeua.</p>
-        <p>Os pedidos cresceram, a cozinha virou fábrica e o que a gente servia na mesa começou a chegar às prateleiras dos supermercados do Pará. É esse mesmo produto que o teu cliente já conhece.</p>
+        <p>No começo, nossa família preparava os produtos só para servir na própria churrascaria, em Ananindeua. A produção era artesanal, feita para a nossa mesa e para os nossos clientes.</p>
+        <p>O sabor conquistou o público, os pedidos cresceram e a cozinha virou fábrica. Em 1992 nasceu a Ideal Alimentos, e o que a gente servia na churrascaria começou a chegar às prateleiras das maiores redes varejistas do mercado.</p>
+        <p>De lá para cá são mais de 30 anos. Investimos em tecnologia, reorganizamos os processos e multiplicamos nossa capacidade de produção, sem perder o jeito de fazer que o paraense já conhece.</p>
       </div>
     </div>
     <figure class="history__present" aria-labelledby="team-title">
       ${img(photo.team)}
       <figcaption class="history__caption">
         <h3 id="team-title">Nossa equipe hoje</h3>
-        <p><span class="history__description-full">Com o tempo, investimos em tecnologia e ampliamos a produção. Hoje, nossa equipe cuida da qualidade de cada produto que sai da fábrica.</span><span class="history__description-short">Nossa equipe cuida da qualidade de cada produto que sai da fábrica.</span></p>
+        <p><span class="history__description-full">Hoje a Ideal tem um portfólio amplo, com cinco marcas e sete linhas de produtos. Nossa equipe cuida da qualidade de cada item que sai da fábrica.</span><span class="history__description-short">Cinco marcas, sete linhas e uma equipe cuidando da qualidade de cada item que sai da fábrica.</span></p>
       </figcaption>
     </figure>
   </section>`
