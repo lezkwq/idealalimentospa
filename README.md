@@ -25,7 +25,7 @@ npm run serve
 
 - `src/content.ts` reúne produtos, marcas, contatos, mensagens e textos de privacidade.
 - `src/render.ts` gera o HTML no build. `src/main.ts` acrescenta os comportamentos à página principal.
-- `public/images/` armazena as fotografias em JPG e as marcas em PNG. `public/fonts/` inclui Barlow e Barlow Condensed em WOFF2 com suas licenças OFL.
+- `public/images/` armazena as fotografias em JPG e as marcas em PNG. `public/fonts/` inclui Montserrat, DM Sans e Barlow Condensed em WOFF2 com suas licenças OFL. Barlow Condensed preserva a tipografia da seção de marcas.
 
 A saída estática fica em `dist/`. Por padrão, as páginas incluem `noindex, nofollow`. Depois de validar a origem HTTPS, defina `SITE_ORIGIN` para as URLs absolutas de compartilhamento. Defina também `SITE_INDEXABLE=true` quando houver aprovação para indexar e emitir canonical, robots e sitemap.
 

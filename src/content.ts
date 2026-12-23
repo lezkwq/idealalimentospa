@@ -74,13 +74,13 @@ export const brands = [
 ] as const
 
 export const families = [
-  { file: 'calabresa', alt: 'Linguiças douradas na grelha, com uma unidade cortada', name: 'Linguiças', description: 'Calabresa, fininha, palito e feijoadinha.' },
-  { file: 'chourico', alt: 'Chouriço defumado escuro em rodelas grossas sobre uma tábua', name: 'Chouriços defumados', description: 'Chouriço D’Paraná, Chouriço Bovino Pará e Chouriço Torresmo.' },
-  { file: 'paio', alt: 'Um paio inteiro e rodelas de paio, com uma panela de feijão ao fundo', name: 'Paios', description: 'Paio seco e paio em banha.' },
-  { file: 'kit-feijoada', alt: 'Cortes suínos salgados e feijão preto seco em recipientes separados', name: 'Salgados suínos', description: 'Kit feijoada, costelinha e pernil salgado.' },
-  { file: 'farofa', alt: 'Farofa de mandioca dourada em uma tigela', name: 'Farofas prontas', description: 'Farofa Tucuruvi tradicional e de bacon.' },
-  { file: 'manicoba', alt: 'Maniçoba paraense escura com pedaços de carne e arroz branco ao lado', name: 'Pratos prontos', description: 'Maniçoba Paraense, Maniçoba Tucuruvi e feijoada.' },
-  { file: 'bacon', alt: 'Peça e fatias de bacon defumado sobre uma tábua', name: 'Bacons', description: 'Bacon em manta, em tablete e em cubos.' },
+  { file: 'calabresa', alt: 'Embalagem de linguiça calabresa Ideal', width: 132, height: 158, name: 'Linguiças', description: 'Calabresa, fininha, palito e feijoadinha.' },
+  { file: 'chourico', alt: 'Embalagem e chouriço D’Paraná defumado', width: 197, height: 176, name: 'Chouriços defumados', description: 'Chouriço D’Paraná, Chouriço Bovino Pará e Chouriço Torresmo.' },
+  { file: 'paio', alt: 'Embalagem e paios secos', width: 228, height: 220, name: 'Paios', description: 'Paio seco e paio em banha.' },
+  { file: 'kit-feijoada', alt: 'Kit feijoada Torresmo', width: 234, height: 215, name: 'Salgados suínos', description: 'Kit feijoada, costelinha e pernil salgado.' },
+  { file: 'farofa', alt: 'Embalagem de farofa tradicional Tucuruvi', width: 145, height: 219, name: 'Farofas prontas', description: 'Farofa Tucuruvi tradicional e de bacon.' },
+  { file: 'manicoba', alt: 'Pote de Maniçoba Paraense', width: 265, height: 176, name: 'Pratos prontos', description: 'Maniçoba Paraense, Maniçoba Tucuruvi e feijoada.' },
+  { file: 'bacon', alt: 'Embalagens de bacon em cubos', width: 196, height: 218, name: 'Bacons', description: 'Bacon em manta, em tablete e em cubos.' },
 ] as const
 
 export const launches = [

@@ -5,7 +5,6 @@ const menu = document.querySelector<HTMLButtonElement>('#menu-button')!
 const nav = document.querySelector<HTMLElement>('#nav')!
 const floating = document.querySelector<HTMLAnchorElement>('.floating')!
 const heroSection = document.querySelector<HTMLElement>('#inicio')
-const viewer = document.querySelector<HTMLDialogElement>('#photo-viewer')
 
 const suppressedBy = document.querySelectorAll<HTMLElement>('#linha-torresmo, #revenda, #rh, #contato')
 
@@ -15,7 +14,7 @@ function updateFloating() {
     const rect = block.getBoundingClientRect()
     return rect.top < innerHeight && rect.bottom > 0
   })
-  floating.hidden = !heroAbove || nearOtherContact || header.hasAttribute('data-open') || Boolean(viewer?.open)
+  floating.hidden = !heroAbove || nearOtherContact || header.hasAttribute('data-open')
 }
 
 function setMenu(open: boolean) {
@@ -69,55 +68,6 @@ window.addEventListener('scroll', scheduleFloating, { passive: true })
 window.addEventListener('resize', scheduleFloating)
 header.addEventListener('transitionend', scheduleFloating)
 
-const photoPan = document.querySelector<HTMLElement>('#photo-pan')
-const photoZoom = document.querySelector<HTMLButtonElement>('#photo-zoom')
-
-if (viewer && photoPan && photoZoom && typeof viewer.showModal === 'function') {
-  let trigger: HTMLAnchorElement | undefined
-  let scrollYBefore = 0
-
-  const setZoom = (zoomed: boolean) => {
-    viewer.toggleAttribute('data-zoomed', zoomed)
-    photoZoom.textContent = zoomed ? 'Ver foto inteira' : 'Ampliar'
-    photoPan.scrollTo({ left: 0, top: 0, behavior: 'instant' })
-  }
-
-  document.querySelectorAll<HTMLAnchorElement>('a[data-photo]').forEach(link => {
-    link.setAttribute('role', 'button')
-    link.setAttribute('aria-haspopup', 'dialog')
-    link.setAttribute('aria-controls', viewer.id)
-    link.addEventListener('keydown', event => {
-      if (event.key !== ' ') return
-      event.preventDefault()
-      if (!event.repeat) link.click()
-    })
-    link.addEventListener('click', event => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || viewer.open) return
-      const original = link.querySelector('img')
-      if (!original) return
-      const enlarged = new Image(original.width, original.height)
-      enlarged.src = link.href
-      enlarged.alt = original.alt
-      trigger = link
-      scrollYBefore = window.scrollY
-      photoPan.replaceChildren(enlarged)
-      viewer.showModal()
-      event.preventDefault()
-      updateFloating()
-    })
-  })
-
-  photoZoom.addEventListener('click', () => setZoom(!viewer.hasAttribute('data-zoomed')))
-  viewer.addEventListener('close', () => {
-    setZoom(false)
-    photoPan.replaceChildren()
-    trigger?.focus({ preventScroll: true })
-    window.scrollTo({ top: scrollYBefore, behavior: 'instant' })
-    trigger = undefined
-    updateFloating()
-  })
-}
-
 if (typeof IntersectionObserver === 'function' && typeof Element.prototype.animate === 'function') {
   const effects = new Set<Animation>()
   reducedMotion.addEventListener('change', event => {
@@ -143,9 +93,6 @@ if (typeof IntersectionObserver === 'function' && typeof Element.prototype.anima
 
 const track = document.querySelector<HTMLElement>('#launch-track')!
 const slides = Array.from(track.querySelectorAll('li'))
-const previous = document.querySelector<HTMLButtonElement>('#previous')!
-const next = document.querySelector<HTMLButtonElement>('#next')!
-const range = document.querySelector<HTMLElement>('#range')!
 
 function maxScroll() {
   return track.scrollWidth - track.clientWidth
@@ -156,24 +103,8 @@ function positions() {
   return [...new Set(slides.map(slide => Math.min(end, slide.offsetLeft)))]
 }
 
-function updateCarousel() {
-  const left = track.scrollLeft
-  const right = left + track.clientWidth
-  const fullyVisible = slides.flatMap((slide, index) =>
-    slide.offsetLeft >= left - 2 && slide.offsetLeft + slide.offsetWidth <= right + 2 ? [index + 1] : [],
-  )
-  if (fullyVisible.length) {
-    const start = fullyVisible[0]
-    const end = fullyVisible.at(-1)
-    const text = `${start === end ? start : `${start} a ${end}`} de ${slides.length}`
-    if (range.textContent !== text) range.textContent = text
-  }
-  previous.disabled = left <= 2
-  next.disabled = left >= maxScroll() - 2
-}
-
-function destination(left: number, immediate = false) {
-  track.scrollTo({ left, behavior: immediate || reducedMotion.matches ? 'instant' : 'smooth' })
+function destination(left: number) {
+  track.scrollTo({ left, behavior: reducedMotion.matches ? 'instant' : 'smooth' })
 }
 
 function step(direction: -1 | 1) {
@@ -185,8 +116,6 @@ function step(direction: -1 | 1) {
   if (stop !== undefined) destination(stop)
 }
 
-previous.addEventListener('click', () => step(-1))
-next.addEventListener('click', () => step(1))
 track.addEventListener('keydown', event => {
   if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key) ||
       event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
@@ -223,10 +152,3 @@ function endDrag(event: PointerEvent) {
 window.addEventListener('pointerup', endDrag)
 track.addEventListener('pointercancel', endDrag)
 track.addEventListener('lostpointercapture', endDrag)
-track.addEventListener('scroll', updateCarousel, { passive: true })
-window.addEventListener('resize', updateCarousel)
-if (typeof ResizeObserver === 'function') new ResizeObserver(updateCarousel).observe(track)
-const controls = document.querySelector<HTMLElement>('.carousel__controls')!
-controls.hidden = false
-controls.parentElement?.setAttribute('data-enhanced', '')
-updateCarousel()
