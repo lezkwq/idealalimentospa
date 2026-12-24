@@ -79,17 +79,17 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible { outline: 3
 .header__logo img { width: 74px; border-radius: 50%; background: #fff; }
 .menu-button { grid-column: 2; grid-row: 1; min-height: 44px; padding: 8px 20px; border: 2px solid var(--red); border-radius: 999px; background: var(--red); color: #fff; font-family: var(--heading); font-weight: 700; cursor: pointer; }
 .menu-button:hover { background: transparent; color: var(--red); }
-.nav-panel { grid-column: 1 / -1; }
+.nav-panel { position: absolute; top: 100%; right: 0; width: 72vw; max-width: 320px; background: #fff; box-shadow: -18px 24px 40px #260c1333; border-radius: 0 0 0 24px; }
 .header nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .header nav a { display: flex; position: relative; align-items: center; min-height: 44px; font-family: var(--heading); font-size: 14px; font-weight: 700; text-decoration: none; }
 .header nav a::after { content: ''; position: absolute; inset: auto 0 5px; height: 2px; border-radius: 999px; background: var(--red); opacity: 0; transition: opacity 160ms; }
 .header nav a:is(:hover,:focus-visible)::after { opacity: 1; }
-.header[data-menu-ready] .nav-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 220ms; }
-.header[data-menu-ready][data-open] .nav-panel { grid-template-rows: 1fr; }
-.header[data-menu-ready] nav { display: grid; grid-template-columns: 1fr 1fr; min-height: 0; overflow: hidden; padding-inline: 4px; align-content: start; }
+.header[data-menu-ready] .nav-panel { display: grid; grid-template-rows: 0fr; opacity: 0; pointer-events: none; transition: grid-template-rows 220ms, opacity 180ms; }
+.header[data-menu-ready][data-open] .nav-panel { grid-template-rows: 1fr; opacity: 1; pointer-events: auto; }
+.header[data-menu-ready] nav { display: grid; grid-template-columns: 1fr; min-height: 0; overflow: hidden; align-content: start; }
 .header[data-menu-ready] .button--header { display: none; }
-.header[data-open] nav a { margin-block: 2px; }
-.header[data-open] nav a:last-child { margin-bottom: 14px; }
+.header[data-open] nav a { min-height: 52px; padding-inline: 20px; border-top: 1px solid #f3e2cf; font-size: 16px; }
+.header[data-open] nav a:last-child { margin-bottom: 10px; border-bottom: 1px solid #f3e2cf; }
 
 .hero { position: relative; isolation: isolate; display: grid; min-height: clamp(535px, 150vw, 680px); overflow: hidden; background: #2d1711; color: #fff; }
 .hero__media, .hero__media picture, .hero__media img { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -319,7 +319,7 @@ footer :focus-visible { outline-color: var(--yellow); }
 }
 @media (min-width: 921px) {
   .header__inner { display: flex; justify-content: space-between; gap: 34px; }
-  .nav-panel { display: flex; align-items: center; gap: 26px; }
+  .nav-panel { position: static; width: auto; max-width: none; display: flex; align-items: center; gap: 26px; background: transparent; box-shadow: none; border-radius: 0; opacity: 1; pointer-events: auto; }
   .header nav { flex-wrap: nowrap; gap: clamp(14px, 1.8vw, 26px); }
   .header[data-menu-ready] .nav-panel { display: flex; }
   .header[data-menu-ready] nav { display: flex; overflow: visible; padding-inline: 0; }
